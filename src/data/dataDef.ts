@@ -64,15 +64,9 @@ export interface Stat {
  * Skills section
  */
 
-export interface Skill {
-  name: string;
-  level: number;
-  max?: number;
-}
-
 export interface SkillGroup {
   name: string;
-  skills: Skill[];
+  description: string;
 }
 
 /**

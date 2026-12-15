@@ -30,10 +30,9 @@ import {
  * Page meta data
  */
 export const homePageMeta: HomepageMeta = {
-  title: 'Scott Harvey - Software Engineer',
+  title: 'Scott Harvey - Senior Software Engineer',
   description:
-    'Personal portfolio and resume of Scott Harvey, a software engineer based in ' +
-    'Washington DC with 20+ years of experience across the full stack.',
+    'Washington, DC senior software engineer with 20+ years in full-stack development, now focused on AI-native development, developer productivity and systems modernization.',
 };
 
 /**
@@ -60,15 +59,13 @@ export const heroData: Hero = {
   name: `I'm Scott Harvey.`,
   description: (
     <>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I'm a Washington, DC based <strong className="text-stone-100">Software Engineer</strong> with over two decades
-        of experience building web applications — from enterprise ColdFusion and SQL systems to modern full-stack
-        JavaScript and mobile apps.
+      <p className="text-xl font-semibold text-white sm:text-2xl">Senior Software Engineer</p>
+      <p className="text-sm font-medium text-orange-200 sm:text-lg">
+        AI-Native Development · Developer Productivity · Systems Modernization · Automation
       </p>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        Currently building production software at a <strong className="text-stone-100">cannabis company</strong>. In my
-        free time you can catch me <strong className="text-stone-100">cooking</strong> or strumming my{' '}
-        <strong className="text-stone-100">guitar</strong>.
+      <p className="max-w-2xl text-base text-white sm:text-lg">
+        I’ve spent over 20 years building software that automates everyday work. Now I also build tools that help
+        engineering teams use AI to modernize applications and ship changes with confidence.
       </p>
     </>
   ),
@@ -93,11 +90,13 @@ export const heroData: Hero = {
 export const aboutData: About = {
   profileImage0Src: profilepic0,
   profileImage1Src: profilepic1,
-  description: `Outside of work I value spending time with and traveling with my partner
-  — I've been fortunate enough to visit about 30 countries on 6 continents.
-  Professionally, I value a sense of ownership and working on projects that make a
-  difference. I really enjoy the challenge of automating processes and love the reward
-  of stakeholders telling me how much time and effort my work has saved them.`,
+  description: `I’m a full-stack engineer based in Washington, DC. I’ve always enjoyed finding ways to
+  automate repetitive tasks and make people’s jobs a little easier.
+  <br /><br />These days, that includes my own. After more than two decades in software development, I find
+  myself just as interested in improving how software gets built as I am in building the software itself.
+  Exploring the possibilities of AI has reinvigorated my enthusiasm for the craft.
+  <br /><br />Outside of work, I enjoy cooking, playing guitar, and traveling with my partner. I’ve been
+  fortunate enough to visit about 30 countries across six continents.`,
   aboutItems: [
     {label: 'Location', text: 'Washington, DC', Icon: MapIcon, href: 'https://maps.app.goo.gl/AC666547e7RVKBNx9'},
     {label: 'Nationality', text: 'USA', Icon: FlagIcon, href: 'https://maps.app.goo.gl/dxWKyQukyviLakEb6'},
@@ -106,7 +105,7 @@ export const aboutData: About = {
       label: 'Employment',
       text: 'A Cannabis Company',
       Icon: BuildingOffice2Icon,
-      href: 'https://www.holisticindustries.com',
+      href: '',
     },
   ],
 };
@@ -116,66 +115,28 @@ export const aboutData: About = {
  */
 export const skills: SkillGroup[] = [
   {
-    name: 'Frontend development',
-    skills: [
-      {name: 'HTML', level: 10},
-      {name: 'CSS', level: 8},
-      {name: 'JavaScript', level: 9},
-      {name: 'jQuery', level: 9},
-      {name: 'Vue / Nuxt', level: 8},
-      {name: 'React', level: 7},
-      {name: 'Next.js', level: 7},
-      {name: 'TypeScript', level: 7},
-      {name: 'Bootstrap', level: 8},
-      {name: 'Tailwind CSS', level: 6},
-    ],
+    name: 'AI-native development',
+    description: 'Claude Code skills, agent coordination, custom Model Context Protocol (MCP) servers and code review.',
   },
   {
-    name: 'Backend development',
-    skills: [
-      {name: 'ColdFusion', level: 10},
-      {name: 'C# / .NET', level: 7},
-      {name: 'Node.js', level: 7},
-      {name: 'Express', level: 7},
-      {name: 'PHP', level: 5},
-      {name: 'Ruby on Rails', level: 5},
-    ],
+    name: 'Developer productivity',
+    description: 'Workflow automation, reusable migration guides, automated review and continuous integration checks.',
   },
   {
-    name: 'Mobile development',
-    skills: [{name: 'React Native', level: 6}],
+    name: 'Systems modernization',
+    description: 'Incremental framework upgrades, API integration, data modeling and staged releases.',
   },
   {
-    name: 'Databases',
-    skills: [
-      {name: 'MS SQL Server', level: 10},
-      {name: 'Oracle', level: 8},
-      {name: 'MongoDB', level: 8},
-      {name: 'PostgreSQL', level: 6},
-    ],
+    name: 'Quality and reliability',
+    description: 'Root cause analysis, independent data validation, production monitoring and release verification.',
   },
   {
-    name: 'CMS & static site generators',
-    skills: [
-      {name: 'HubSpot CMS', level: 8},
-      {name: 'Jekyll / Liquid', level: 6},
-    ],
+    name: 'Technical leadership',
+    description: 'Mentoring developers, setting engineering standards and helping teams adopt AI tools.',
   },
   {
-    name: 'Developer tools',
-    skills: [
-      {name: 'Git / GitHub', level: 8},
-      {name: 'Subversion', level: 9},
-      {name: 'Jira', level: 9},
-      {name: 'Bamboo', level: 7},
-      {name: 'Splunk', level: 7},
-      {name: 'Trello', level: 8},
-      {name: 'Asana', level: 7},
-    ],
-  },
-  {
-    name: 'Spoken languages',
-    skills: [{name: 'English', level: 10}],
+    name: 'Full-stack engineering',
+    description: 'TypeScript, Vue, React, React Native, C#/.NET, SQL Server, PostgreSQL and AWS.',
   },
 ];
 
@@ -314,7 +275,7 @@ export const education: TimelineItem[] = [
     ),
   },
   {
-    date: 'July 2010',
+    date: '2008',
     location: 'Adobe Inc.',
     url: '',
     title: 'Adobe Certified Expert — ColdFusion',
@@ -326,20 +287,20 @@ export const education: TimelineItem[] = [
     ),
   },
   {
-    date: 'March 2003',
+    date: 'Summer 2007',
+    location: 'Corcoran College of Art and Design',
+    url: '',
+    title: 'Introduction to Graphic Design',
+    content: <p>Foundational graphic design coursework informing UI sensibility and visual communication.</p>,
+  },
+  {
+    date: '2005',
     location: 'Project Management Institute',
     url: '',
     title: 'Hands-on IT Project Management',
     content: (
       <p>Practical IT project management training covering planning, execution, and delivery of technology projects.</p>
     ),
-  },
-  {
-    date: 'Summer 2007',
-    location: 'Corcoran College of Art and Design',
-    url: '',
-    title: 'Introduction to Graphic Design',
-    content: <p>Foundational graphic design coursework informing UI sensibility and visual communication.</p>,
   },
   {
     date: '1992\u20131995',
@@ -354,17 +315,29 @@ export const experience: TimelineItem[] = [
   {
     date: 'July 2021 - Present',
     location: 'A Cannabis Company',
-    url: 'https://www.holisticindustries.com',
+    url: '',
     title: 'Senior Software Engineer',
     content: (
-      <p>
-        C# | Vue | TypeScript | React Native | MS SQL Server
-        <br />
-        Full-stack software engineer delivering production web and mobile applications. Building and maintaining
-        internal tools including a React Native mobile app supporting inventory management, delivery logistics, and
-        pack-and-pull fulfillment workflows. Front-end development with Vue and TypeScript, back-end API development
-        with C# and .NET, and database work with SQL Server.
-      </p>
+      <div className="space-y-4 text-left">
+        <p>
+          I build and maintain web and mobile tools for inventory, fulfillment and delivery. I also develop AI
+          workflows that the team uses to modernize our applications alongside ongoing feature work.
+        </p>
+        <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+          <li>
+            <strong>Vue 3 migrations.</strong> An early migration with Claude Code took about two weeks. I turned
+            the process into a reusable skill, shared it with the team and completed my latest migration in under a day.
+          </li>
+          <li>
+            <strong>Data quality.</strong> I established a testing standard that checks analytics results against
+            independent SQL queries so a bug in the application can’t also produce the expected test result.
+          </li>
+          <li>
+            <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to
+            selected data while limiting what they can request.
+          </li>
+        </ul>
+      </div>
     ),
   },
   {
@@ -422,6 +395,19 @@ export const experience: TimelineItem[] = [
         <a className="text-orange-400 hover:text-orange-300" href="https://www.workersrights.org/" rel="noopener noreferrer" target="_blank">Workers Rights Consortium</a> - Performing data management tasks using MS SQL, including database backups, data
         loads, data validation, and report writing. Assisting with database design and modeling, stored procedure
         writing, and interface support.
+      </p>
+    ),
+  },
+  {
+    date: '2003 - 2018',
+    location: 'Selected earlier roles',
+    url: '',
+    title: 'Senior Software Engineer & Senior Web Developer',
+    content: (
+      <p>
+        At the Council for Logistics Research, I mentored junior developers and automated purchasing, expense
+        reporting and time tracking. I later worked on federal workflow systems at STSI and survey and reporting
+        tools at the Association of American Medical Colleges.
       </p>
     ),
   },
