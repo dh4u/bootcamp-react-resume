@@ -3,7 +3,6 @@ import {FC, memo} from 'react';
 import {education, experience, SectionId, skills} from '../../../data/data';
 import Section from '../../Layout/Section';
 import ResumeSection from './ResumeSection';
-import {SkillGroup} from './Skills';
 import TimelineItem from './TimelineItem';
 
 const Resume: FC = memo(() => {
@@ -15,17 +14,20 @@ const Resume: FC = memo(() => {
             <TimelineItem item={item} key={`${item.title}-${index}`} />
           ))}
         </ResumeSection>
+        <ResumeSection title="Skills">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {skills.map(({name, description}) => (
+              <div className="border-l-2 border-orange-400 pl-4" key={name}>
+                <h3 className="font-bold">{name}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-neutral-700">{description}</p>
+              </div>
+            ))}
+          </div>
+        </ResumeSection>
         <ResumeSection title="Education">
           {education.map((item, index) => (
             <TimelineItem item={item} key={`${item.title}-${index}`} />
           ))}
-        </ResumeSection>
-        <ResumeSection title="Skills">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {skills.map((skillgroup, index) => (
-              <SkillGroup key={`${skillgroup.name}-${index}`} skillGroup={skillgroup} />
-            ))}
-          </div>
         </ResumeSection>
       </div>
     </Section>
