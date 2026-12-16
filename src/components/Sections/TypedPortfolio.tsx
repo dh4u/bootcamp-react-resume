@@ -6,6 +6,7 @@ import {FC, memo, ReactNode, useId, useRef, useState} from 'react';
 import {caseStudies, SectionId, typedPortfolioItems} from '../../data/data';
 import {PaidProject, Project} from '../../data/dataDef';
 import useDetectOutsideClick from '../../hooks/useDetectOutsideClick';
+import everest from '../../images/everest.jpg';
 import GithubIcon from '../Icon/GithubIcon';
 import Section from '../Layout/Section';
 
@@ -13,10 +14,16 @@ import Section from '../Layout/Section';
 
 const TypedPortfolio: FC = memo(() => {
   return (
-    <Section className="bg-neutral-900" sectionId={SectionId.Portfolio}>
-      <div>
-        <h2 className="mb-8 text-center text-3xl font-bold text-white">Engineering case studies</h2>
-        <div className="space-y-4">
+    <Section className="scroll-mt-14 bg-neutral-900" noPadding sectionId={SectionId.Portfolio}>
+      <div className="relative flex min-h-[clamp(14rem,24vw,22rem)] items-end justify-center px-4 pb-8 sm:pb-10">
+        <Image alt="" className="object-cover object-[50%_48%] 2xl:object-[50%_42%]" fill sizes="100vw" src={everest} />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-neutral-900" />
+        <h2 className="relative text-center text-2xl font-bold text-white drop-shadow-md sm:text-3xl">
+          Engineering case studies
+        </h2>
+      </div>
+      <div className="px-4 pb-16 pt-4 md:pb-24 lg:px-8">
+        <div className="mx-auto max-w-screen-lg space-y-4">
           {caseStudies.map(study => (
             <details className="group/study rounded-lg bg-neutral-800 text-neutral-200" key={study.title}>
               <summary className="flex cursor-pointer items-center gap-4 rounded-lg p-5 focus-visible:ring-2 focus-visible:ring-orange-400 sm:p-6 [&::-webkit-details-marker]:hidden">
