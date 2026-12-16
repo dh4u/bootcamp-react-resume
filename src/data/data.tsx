@@ -1,4 +1,5 @@
-import {ArrowDownTrayIcon, BuildingOffice2Icon, FlagIcon, MapIcon, SparklesIcon} from '@heroicons/react/24/outline';
+import {ArrowDownTrayIcon, ArrowTopRightOnSquareIcon, BuildingOffice2Icon, FlagIcon, MapIcon, SparklesIcon} from '@heroicons/react/24/outline';
+import {memo} from 'react';
 
 import GithubIcon from '../components/Icon/GithubIcon';
 import heroImage from '../images/dc.walter-reed.jpg';
@@ -608,49 +609,45 @@ export const education: TimelineItem[] = [
     location: 'HyperionDev',
     url: 'https://www.hyperiondev.com/',
     title: 'Full Stack Web Developer Certificate',
-    content: (
-      <p>
-        Full-stack development using the <strong>MERN</strong> stack (<strong>MongoDB, Express, React,</strong> and{' '}
-        <strong>Node.js</strong>). Covered HTML, CSS, Bootstrap 4, modern JavaScript (ES6+), and RESTful API development.
-      </p>
-    ),
   },
   {
     date: '2008',
     location: 'Adobe Inc.',
     url: '',
     title: 'Adobe Certified Expert in ColdFusion',
-    content: (
-      <p>
-        Professional certification validating expert-level knowledge of Adobe ColdFusion for enterprise web application
-        development.
-      </p>
-    ),
   },
   {
     date: 'Summer 2007',
     location: 'Corcoran College of Art and Design',
     url: '',
     title: 'Introduction to Graphic Design',
-    content: <p>Foundational graphic design coursework informing UI sensibility and visual communication.</p>,
   },
   {
     date: '2005',
     location: 'Project Management Institute',
     url: '',
     title: 'Hands-on IT Project Management',
-    content: (
-      <p>Practical IT project management training covering planning, execution, and delivery of technology projects.</p>
-    ),
   },
   {
     date: '1992\u20131995',
-    location: 'Carnegie Mellon University',
+    location: 'Coursework toward a degree',
     url: '',
-    title: 'Mellon College of Sciences',
-    content: <p>Attended the Mellon College of Sciences at Carnegie Mellon University.</p>,
+    title: 'Carnegie Mellon University',
   },
 ];
+
+const ProjectLink = memo(function ProjectLink({href, name}: {href: string; name: string}) {
+  return (
+    <a
+      className="text-neutral-700 underline-offset-4 hover:underline hover:decoration-orange-500"
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank">
+      {name}.
+      <ArrowTopRightOnSquareIcon aria-hidden="true" className="ml-1 inline-block h-4 w-4 align-text-top text-orange-500" />
+    </a>
+  );
+});
 
 export const experience: TimelineItem[] = [
   {
@@ -670,18 +667,16 @@ export const experience: TimelineItem[] = [
             growing cycles, track growth phases, manage canopy space, and evaluate harvest yields across cultivars.
           </li>
           <li>
-            <strong>Vue 3 migrations.</strong> I led an incremental Vue 2 to Vue 3 modernization, migrating eight
-            feature modules and their shared foundation library. I developed a reusable, nine-phase Claude Code
-            skill incorporating behavioral verification, automated checks and lessons learned from previous
-            migrations. I packaged the workflow as an internal plugin for team use.
+            <strong>Vue 3 migrations.</strong> Led the migration of eight application modules and their shared
+            foundation library. Developed a reusable Claude Code skill to standardize and automate subsequent migrations.
           </li>
           <li>
             <strong>Data quality.</strong> I established a testing standard that checks analytics results against
             independent SQL queries so a bug in the application can’t also produce the expected test result.
           </li>
           <li>
-            <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to
-            selected data while limiting what they can request.
+            <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to selected
+            data while limiting what they can request.
           </li>
         </ul>
       </div>
@@ -693,13 +688,21 @@ export const experience: TimelineItem[] = [
     url: 'https://ethicode.org/',
     title: 'Software Engineer',
     content: (
-      <p>
-        NextJS | HTML | CSS <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://foodprintcalculator.com/" rel="noopener noreferrer" target="_blank">FOOD·E</a> - Full-stack development with NextJS and MongoDB on a project to calculate the environmental impact of
-        your meals.
-        <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.ethicode.org" rel="noopener noreferrer" target="_blank">Ethicode website</a> - Development and maintenance.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <ProjectLink href="https://foodprintcalculator.com/" name="FOOD·E" />
+          </strong>{' '}
+          I built features for a meal impact calculator using Next.js and MongoDB, including tools to edit and remove
+          ingredients.
+        </li>
+        <li>
+          <strong>
+            <ProjectLink href="https://www.ethicode.org" name="Ethicode website" />
+          </strong>{' '}
+          I migrated the site from Vue to Next.js and maintained it after the move.
+        </li>
+      </ul>
     ),
   },
   {
@@ -708,12 +711,26 @@ export const experience: TimelineItem[] = [
     url: 'https://goodbeast.com/',
     title: 'Web Developer',
     content: (
-      <p>
-        VueJS | HTML | CSS <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.crankyuncle.com" rel="noopener noreferrer" target="_blank">Cranky Uncle mobile app</a> - Mobile development in VueJS, HTML, and CSS <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://rogueorigin.com/" rel="noopener noreferrer" target="_blank">Rogue Origin</a> - Developing and maintaining responsive front-end web pages and marketing emails <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.socialsolutions.biz/" rel="noopener noreferrer" target="_blank">Social Solutions</a> - Website development and maintenance.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <ProjectLink href="https://www.crankyuncle.com" name="Cranky Uncle" />
+          </strong>{' '}
+          I built interactive quiz components for the mobile app using Vue, HTML, and CSS.
+        </li>
+        <li>
+          <strong>
+            <ProjectLink href="https://rogueorigin.com/" name="Rogue Origin" />
+          </strong>{' '}
+          I developed responsive web pages and marketing emails.
+        </li>
+        <li>
+          <strong>
+            <ProjectLink href="https://www.socialsolutions.biz/" name="Social Solutions" />
+          </strong>{' '}
+          I maintained the website and fixed bugs.
+        </li>
+      </ul>
     ),
   },
   {
@@ -722,12 +739,17 @@ export const experience: TimelineItem[] = [
     url: 'https://www.agencyq.com/',
     title: 'Freelance Web Developer',
     content: (
-      <p>
-        JavaScript | HTML | CSS | HubSpot CMS
-        <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.agencyq.com/" rel="noopener noreferrer" target="_blank">agencyQ.com</a> - Developing responsive JavaScript, HTML, and CSS modules in HubSpot CMS. <br />
-        Developed and implemented HTML email templates in Salesforce Pardot.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <ProjectLink href="https://www.agencyq.com/" name="agencyQ.com" />
+          </strong>{' '}
+          I built responsive HubSpot CMS modules with JavaScript, HTML, and CSS.
+        </li>
+        <li>
+          <strong>Email campaigns.</strong> I created HTML email templates in Salesforce Pardot.
+        </li>
+      </ul>
     ),
   },
   {
@@ -736,13 +758,18 @@ export const experience: TimelineItem[] = [
     url: 'https://www.nobletechinc.com/',
     title: 'Database Developer',
     content: (
-      <p>
-        MS SQL Server
-        <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.workersrights.org/" rel="noopener noreferrer" target="_blank">Workers Rights Consortium</a> - Performing data management tasks using MS SQL, including database backups, data
-        loads, data validation, and report writing. Assisting with database design and modeling, stored procedure
-        writing, and interface support.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <ProjectLink href="https://www.workersrights.org/" name="Workers Rights Consortium" />
+          </strong>{' '}
+          I managed SQL Server backups, loaded and validated data, and wrote reports.
+        </li>
+        <li>
+          <strong>Database development.</strong> I helped design data models, write stored procedures, and support
+          application interfaces.
+        </li>
+      </ul>
     ),
   },
   {
@@ -751,11 +778,19 @@ export const experience: TimelineItem[] = [
     url: '',
     title: 'Senior Software Engineer & Senior Web Developer',
     content: (
-      <p>
-        At the Council for Logistics Research, I mentored junior developers and automated purchasing, expense
-        reporting and time tracking. I later worked on federal workflow systems at STSI and survey and reporting
-        tools at the Association of American Medical Colleges.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>Council for Logistics Research.</strong> I mentored junior developers and automated purchasing,
+          expense reporting, and time tracking.
+        </li>
+        <li>
+          <strong>STSI.</strong> I worked on a federal system for tracking background investigations.
+        </li>
+        <li>
+          <strong>Association of American Medical Colleges.</strong> I developed survey and reporting tools for medical
+          schools, faculty, and students.
+        </li>
+      </ul>
     ),
   },
 ];

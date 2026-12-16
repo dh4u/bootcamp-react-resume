@@ -5,8 +5,8 @@ import {TimelineItem} from '../../../data/dataDef';
 const TimelineItem: FC<{item: TimelineItem}> = memo(({item}) => {
   const {title, date, location, url, content} = item;
   return (
-    <div className="flex flex-col pb-8 text-left last:pb-0">
-      <div className="flex flex-col pb-4">
+    <div className="flex flex-col gap-4 border-t border-neutral-200 py-6 text-left first:border-t-0 first:pt-0 last:pb-0">
+      <div className="flex flex-col">
         <h2 className="text-xl font-bold">{title}</h2>
         <div className="flex items-center gap-x-2">
           {url ? (
@@ -20,7 +20,6 @@ const TimelineItem: FC<{item: TimelineItem}> = memo(({item}) => {
           <span className="shrink-0 text-sm">{date}</span>
         </div>
       </div>
-      {/* <div dangerouslySetInnerHTML={{ __html: content }}></div> */}
       {content}
     </div>
   );

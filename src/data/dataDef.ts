@@ -121,8 +121,7 @@ export interface TimelineItem {
   location: string;
   url: string;
   title: string;
-  content: JSX.Element;
-  //content: string;
+  content?: JSX.Element;
 }
 
 /**
