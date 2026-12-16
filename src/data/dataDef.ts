@@ -108,20 +108,15 @@ export interface PaidProject {
   technology: string;
 }
 
-export interface CannabisProject {
+export interface FeaturedProject {
   title: string;
-  overlayText: string;
-  image: StaticImageData | string;
-  demo: string;
-  GitHub: string;
+  category: string;
   description: string;
-  features: Feature[];
   technology: string;
-  confidential: boolean;
 }
 
 export interface TypedPortfolioItem {
-  cannabisProjects: CannabisProject[];
+  featuredProjects: FeaturedProject[];
   bootcampProjects: Project[];
   paidProjects: PaidProject[];
 }

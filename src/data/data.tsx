@@ -30,7 +30,6 @@ import profilepic1 from '../images/profilepic.png';
 import testimonialImage from '../images/testimonial.webp';
 import {
   About,
-  CannabisProject,
   ContactSection,
   ContactType,
   Hero,
@@ -47,7 +46,7 @@ import {
  * Page meta data
  */
 export const homePageMeta: HomepageMeta = {
-  title: 'Scott Harvey - Senior Software Engineer',
+  title: 'Scott Harvey - Engineering Portfolio',
   description:
     'Washington, DC senior software engineer with 20+ years in full-stack development, now focused on AI-native development, developer productivity and systems modernization.',
 };
@@ -94,8 +93,8 @@ export const heroData: Hero = {
       Icon: ArrowDownTrayIcon,
     },
     {
-      href: `#${SectionId.Contact}`,
-      text: 'Contact',
+      href: `#${SectionId.Portfolio}`,
+      text: 'Portfolio',
       primary: false,
     },
   ],
@@ -199,86 +198,49 @@ export const portfolioItems: PortfolioItem[] = [
  * Typed Portfolio section — drives portfolio.scottharvey.dev
  */
 
-// Cannabis section — placeholder images (TODO: replace with Figma wireframes)
-const cannabis1: CannabisProject['image'] = '/assets/cannabis-vue-logo.svg'; // TODO: replace with wireframe
-const cannabis2: CannabisProject['image'] = '/assets/cannabis-placeholder.svg'; // TODO: replace with wireframe
-const cannabis3: CannabisProject['image'] = '/assets/cannabis-placeholder.svg'; // TODO: replace with wireframe
-const cannabis4: CannabisProject['image'] = '/assets/cannabis-placeholder.svg'; // TODO: replace with wireframe
-
 export const typedPortfolioItems: TypedPortfolioItem = {
-  cannabisProjects: [
+  featuredProjects: [
     {
-      title: 'Vue 2 → Vue 3 Migration — Enterprise Admin Portal',
-      overlayText:
-        'Led migration of a multi-module enterprise admin portal from Vue 2 to Vue 3, introducing Vite, Pinia, and the Composition API with shared patterns across multiple business modules.',
-      image: cannabis1,
-      demo: '',
-      GitHub: '',
+      category: 'Systems modernization',
+      title: 'A reusable Vue 3 migration skill',
       description:
-        'Led enterprise-scale migration of a large-scale admin portal from Vue 2 to Vue 3. Introduced a shared component architecture, modern tooling (Vite, Pinia, Composition API), and migration playbooks used across teams. Maintained backward compatibility with legacy modules during transition.',
-      features: [
-        {feature: 'Multi-module architecture across business domains'},
-        {feature: 'Shared component library and utilities'},
-        {feature: 'Vite build tooling replacing Vue CLI'},
-        {feature: 'Pinia state management replacing Vuex'},
-        {feature: 'Composition API migration patterns'},
-      ],
-      technology: 'Vue 3, TypeScript, Vite, Pinia, Composition API',
-      confidential: true,
+        'I piloted the Vue 3 migration on our largest module and turned the process into a nine-phase Claude Code skill. As I found issues, I documented the symptoms, causes and fixes. I used those lessons to check for the same problems in later migrations. Eight modules and the shared library have now migrated to Vue 3.',
+      technology: 'Claude Code · Vue 3 · Vite · Pinia',
     },
     {
-      title: 'Shared Data Grid Platform',
-      overlayText:
-        'Built a reusable data grid platform used across multiple enterprise modules, standardizing filtering, export strategy, and state management while eliminating hundreds of lines of duplicated code per screen.',
-      image: cannabis2,
-      demo: '',
-      GitHub: '',
+      category: 'Developer productivity',
+      title: 'Automating daily release checks',
       description:
-        'Platform engineering project: built a shared data grid component used across reporting, operations, and admin tools. Implemented a smart export strategy (client-side for small datasets, backend + S3 for large), consistent UX patterns, and state persistence.',
-      features: [
-        {feature: 'Reusable across multiple enterprise modules'},
-        {feature: 'Smart export: client-side for small datasets, backend + S3 for large'},
-        {feature: 'Standardized filtering and state persistence'},
-        {feature: 'Significantly reduced duplicated grid code per screen'},
-      ],
-      technology: 'Vue 3, TypeScript, DevExtreme, C# / .NET, AWS S3',
-      confidential: true,
+        'A merged pull request didn’t always mean a change had shipped. I built a daily workflow that compares tickets with release branches so I can check the evidence behind each status update.',
+      technology: 'Claude Code · GitHub · Jira',
     },
     {
-      title: 'Portal Authentication Bridge',
-      overlayText:
-        'Implemented a shared authentication layer enabling seamless user sessions across multiple independently deployed frontend applications.',
-      image: cannabis3,
-      demo: '',
-      GitHub: '',
+      category: 'AI integration',
+      title: 'Giving AI tools read-only access',
       description:
-        'Solved a multi-app authentication problem by building shared auth utilities used across independently deployed modules. Centralized auth logic, eliminated duplicate implementations, and resolved dev vs production environment inconsistencies.',
-      features: [
-        {feature: 'Shared auth utilities across independently deployed apps'},
-        {feature: 'Eliminated duplicate auth implementations'},
-        {feature: 'Resolved dev / production environment inconsistencies'},
-        {feature: 'Reduced auth-related bugs and session flicker'},
-      ],
-      technology: 'Vue 3, TypeScript, C# / .NET',
-      confidential: true,
+        'I wanted an AI assistant to answer questions about third-party data without granting broad access. I designed an MCP server that limits requests to a small set of approved, read-only operations.',
+      technology: 'Model Context Protocol (MCP) · APIs',
     },
     {
-      title: 'AI-Powered Report Summarization',
-      overlayText:
-        'Integrated AWS Bedrock-powered summarization into enterprise reporting workflows, improving data accessibility for business users.',
-      image: cannabis4,
-      demo: '',
-      GitHub: '',
+      category: 'Applied AI',
+      title: 'Summaries for long reports',
       description:
-        'Designed the API contract and frontend integration for AI-generated summaries of large operational reports. Built the UI for async AI summarization and balanced performance concerns with large datasets.',
-      features: [
-        {feature: 'AWS Bedrock integration for AI summarization'},
-        {feature: 'Async summary generation for large reports'},
-        {feature: 'Frontend + backend API contract design'},
-        {feature: 'Improved usability of complex operational data'},
-      ],
-      technology: 'Vue 3, TypeScript, C# / .NET, AWS Bedrock',
-      confidential: true,
+        'I designed the API and built the interface for generating summaries of operational reports. Users can request a summary and keep working while the application prepares it in the background.',
+      technology: 'Amazon Bedrock · Vue 3 · TypeScript · .NET',
+    },
+    {
+      category: 'Shared components',
+      title: 'One data grid across applications',
+      description:
+        'Reporting and operations screens needed the same filters and exports. I built a shared grid that remembers user settings and handles small exports in the browser while sending larger jobs to the server.',
+      technology: 'Vue 3 · DevExtreme · .NET · Amazon S3',
+    },
+    {
+      category: 'Application architecture',
+      title: 'Consistent sign-in across apps',
+      description:
+        'Independently deployed apps handled sign-in differently. I moved session handling into shared utilities so users could move between apps and developers could maintain one implementation.',
+      technology: 'Vue 3 · TypeScript · C# · .NET',
     },
   ],
   bootcampProjects: [
@@ -625,12 +587,14 @@ export const experience: TimelineItem[] = [
       <div className="space-y-4 text-left">
         <p>
           I build and maintain web and mobile tools for inventory, fulfillment and delivery. I also develop AI
-          workflows that the team uses to modernize our applications alongside ongoing feature work.
+          workflows to help modernize our applications while we continue delivering features.
         </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
           <li>
-            <strong>Vue 3 migrations.</strong> An early migration with Claude Code took about two weeks. I turned
-            the process into a reusable skill, shared it with the team and completed my latest migration in under a day.
+            <strong>Vue 3 migrations.</strong> I led an incremental Vue 2 to Vue 3 modernization, migrating eight
+            feature modules and their shared foundation library. I developed a reusable, nine-phase Claude Code
+            skill incorporating behavioral verification, automated checks and lessons learned from previous
+            migrations. I packaged the workflow as an internal plugin for team use.
           </li>
           <li>
             <strong>Data quality.</strong> I established a testing standard that checks analytics results against

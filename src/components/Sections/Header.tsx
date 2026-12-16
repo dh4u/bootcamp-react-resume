@@ -16,11 +16,7 @@ const Header: FC = memo(() => {
     [],
   );
 
-  const intersectionHandler = useCallback((section: SectionId | null) => {
-    section && setCurrentSection(section);
-  }, []);
-
-  useNavObserver(navSections.map(section => `#${section}`).join(','), intersectionHandler);
+  useNavObserver(navSections.map(section => `#${section}`).join(','), setCurrentSection);
 
   return (
     <>
@@ -126,6 +122,7 @@ const NavItem: FC<{
 }> = memo(({section, current, inactiveClass, activeClass, onClick}) => {
   return (
     <Link
+      aria-current={current ? 'location' : undefined}
       className={classNames(current ? activeClass : inactiveClass)}
       href={`/#${section}`}
       key={section}

@@ -5,7 +5,7 @@ import {FC, memo, MouseEvent, useCallback, useEffect, useRef, useState} from 're
 
 import {isMobile} from '../../config';
 import {SectionId, typedPortfolioItems} from '../../data/data';
-import {CannabisProject, PaidProject, Project} from '../../data/dataDef';
+import {PaidProject, Project} from '../../data/dataDef';
 import useDetectOutsideClick from '../../hooks/useDetectOutsideClick';
 import GithubIcon from '../Icon/GithubIcon';
 import Section from '../Layout/Section';
@@ -13,41 +13,21 @@ import Section from '../Layout/Section';
 // ─── Main component ──────────────────────────────────────────────────────────
 
 const TypedPortfolio: FC = memo(() => {
-  const {cannabisProjects, paidProjects, bootcampProjects} = typedPortfolioItems;
+  const {featuredProjects, paidProjects, bootcampProjects} = typedPortfolioItems;
 
   return (
-    <Section className="bg-neutral-800" sectionId={SectionId.Portfolio}>
+    <Section className="bg-neutral-900" sectionId={SectionId.Portfolio}>
       <div className="flex flex-col gap-y-12">
-        {/* ── Cannabis Industry ─────────────────────────────────────────── */}
-        {cannabisProjects.length > 0 && (
-          <div className="flex flex-col gap-y-6">
-            <div className="self-center text-center">
-              <h2 className="text-xl font-bold text-white">Cannabis Industry — Enterprise Platform</h2>
-              <p className="mt-2 max-w-2xl text-sm text-neutral-400">
-                Production software engineering at a confidential cannabis industry employer (2021–present). UI shown
-                anonymized to protect employer confidentiality.
-              </p>
-            </div>
-            <div className="columns-1 gap-4 sm:columns-2">
-              {cannabisProjects.map(project => (
-                <CannabisProjectCard key={project.title} project={project} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── Bootcamp Projects ─────────────────────────────────────────── */}
-        <div className="flex flex-col gap-y-6">
-          <div className="self-center text-center">
-            <h2 className="text-xl font-bold text-white">Bootcamp Projects</h2>
-            <p className="mt-2 max-w-2xl text-sm text-neutral-400">
-              Projects completed during the HyperionDev Full Stack Web Developer bootcamp (2020). Click to view a demo
-              or source on GitHub.
-            </p>
-          </div>
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-2">
-            {bootcampProjects.map(project => (
-              <BootcampProjectCard key={project.title} project={project} />
+        <div>
+          <h2 className="mb-8 text-center text-3xl font-bold text-white">Selected engineering projects</h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            {featuredProjects.map(project => (
+              <article className="flex flex-col rounded-lg bg-neutral-800 p-6" key={project.title}>
+                <p className="text-xs font-semibold uppercase tracking-widest text-orange-300">{project.category}</p>
+                <h3 className="mt-2 text-xl font-bold text-white">{project.title}</h3>
+                <p className="mb-5 mt-3 flex-1 leading-relaxed text-neutral-200">{project.description}</p>
+                <p className="border-t border-neutral-600 pt-3 text-sm text-neutral-300">{project.technology}</p>
+              </article>
             ))}
           </div>
         </div>
@@ -69,6 +49,16 @@ const TypedPortfolio: FC = memo(() => {
             </div>
           </div>
         )}
+        <details className="border-t border-neutral-700 pt-6">
+          <summary className="cursor-pointer text-lg font-semibold text-white hover:text-orange-300">
+            Bootcamp projects · HyperionDev, 2020 ({bootcampProjects.length})
+          </summary>
+          <div className="mt-6 columns-1 gap-4 sm:columns-2">
+            {bootcampProjects.map(project => (
+              <BootcampProjectCard key={project.title} project={project} />
+            ))}
+          </div>
+        </details>
       </div>
     </Section>
   );
@@ -76,85 +66,6 @@ const TypedPortfolio: FC = memo(() => {
 
 TypedPortfolio.displayName = 'TypedPortfolio';
 export default TypedPortfolio;
-
-// ─── Cannabis project card ────────────────────────────────────────────────────
-
-const CannabisProjectCard: FC<{project: CannabisProject}> = memo(({project}) => {
-  const [mobile, setMobile] = useState(false);
-  const [showOverlay, setShowOverlay] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isMobile) setMobile(true);
-  }, []);
-
-  useDetectOutsideClick(ref as unknown as React.RefObject<HTMLAnchorElement>, () => setShowOverlay(false));
-
-  const handleClick = useCallback(
-    (e: MouseEvent<HTMLDivElement>) => {
-      if (mobile && !showOverlay) {
-        e.preventDefault();
-        setShowOverlay(true);
-      }
-    },
-    [mobile, showOverlay],
-  );
-
-  return (
-    <div className="mb-6 break-inside-avoid overflow-hidden rounded bg-neutral-700">
-      {/* Image with hover overlay */}
-      <div className="group relative" onClick={handleClick} ref={ref}>
-        <Image
-          alt={project.title}
-          className="w-full object-cover"
-          height={200}
-          src={project.image}
-          unoptimized
-          width={400}
-        />
-        <div
-          className={classNames(
-            'absolute inset-0 flex flex-col items-center justify-center bg-neutral-900/95 p-4 transition-opacity duration-300',
-            mobile ? (showOverlay ? 'opacity-100' : 'opacity-0') : 'opacity-0 group-hover:opacity-100',
-          )}>
-          <p className="text-center text-sm font-bold text-white">{project.title}</p>
-          <p className="mt-1 text-center text-xs text-neutral-300">{project.overlayText}</p>
-        </div>
-      </div>
-
-      {/* Card body */}
-      <div className="p-4">
-        <div className="flex items-center gap-x-3">
-          <h3 className="flex-1 text-sm font-bold text-white">{project.title}</h3>
-          {project.confidential && (
-            <span className="rounded bg-neutral-600 px-2 py-0.5 text-xs font-semibold text-neutral-300">
-              Confidential
-            </span>
-          )}
-        </div>
-
-        {/* Technology */}
-        {project.technology && (
-          <p className="mt-2 text-xs text-neutral-400">
-            <span className="font-semibold text-neutral-300">Technologies: </span>
-            {project.technology}
-          </p>
-        )}
-
-        {/* Features */}
-        {project.features.length > 0 && (
-          <ul className="mt-2 list-inside list-disc space-y-0.5">
-            {project.features.map(f => (
-              <li className="text-xs text-neutral-400" key={f.feature}>
-                {f.feature}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </div>
-  );
-});
 
 // ─── CLR thumbnail card ───────────────────────────────────────────────────────
 
