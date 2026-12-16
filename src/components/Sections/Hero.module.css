@@ -1,0 +1,26 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 6rem 0;
+  background: #060d17;
+}
+
+.photo {
+  position: absolute;
+  width: 100%;
+  object-fit: cover;
+  inset: 0;
+  height: 100%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 76% at center, #070a10ed, #090b13ba 45%, #05081340 95%);
+}
