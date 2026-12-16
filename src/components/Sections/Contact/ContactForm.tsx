@@ -1,4 +1,5 @@
-import {FC, FormEvent, memo, useState} from 'react';
+import {CheckCircleIcon} from '@heroicons/react/24/outline';
+import {FC, FormEvent, memo, useEffect, useRef, useState} from 'react';
 
 import {contact} from '../../../data/data';
 import {ContactType} from '../../../data/dataDef';
@@ -7,6 +8,19 @@ const endpoint = process.env.NEXT_PUBLIC_CONTACT_URL;
 
 const ContactForm: FC = memo(() => {
   const [status, setStatus] = useState<'idle' | 'draft' | 'sending' | 'sent' | 'error'>('idle');
+  const [firstName, setFirstName] = useState('');
+  const heading = useRef<HTMLHeadingElement>(null);
+  const nameInput = useRef<HTMLInputElement>(null);
+  const restart = useRef(false);
+
+  useEffect(() => {
+    if (status === 'sent') heading.current?.focus();
+    if (restart.current) {
+      nameInput.current?.focus();
+      restart.current = false;
+    }
+  }, [status]);
+
   const sending = status === 'sending';
   const recipient = contact.items.find(item => item.type === ContactType.Email);
   if (!recipient?.href) return null;
@@ -28,7 +42,11 @@ const ContactForm: FC = memo(() => {
           signal: controller.signal,
         });
         if (response.status !== 204) throw new Error('Submission unconfirmed');
-        form.reset();
+        setFirstName(
+          String(fields.get('name') ?? '')
+            .trim()
+            .split(/\s+/)[0],
+        );
         setStatus('sent');
       } catch {
         setStatus('error');
@@ -41,6 +59,34 @@ const ContactForm: FC = memo(() => {
     setStatus('draft');
     window.location.href = `${recipient.href}?subject=Portfolio%20inquiry&body=${encodeURIComponent(body)}`;
   };
+
+  const buttonClasses =
+    'w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-none hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-stone-800';
+
+  if (status === 'sent') {
+    return (
+      <div className="flex min-h-[320px] flex-col items-start justify-center gap-4 rounded-lg bg-neutral-900/50 p-6 text-neutral-200 sm:p-8">
+        <h3 className="flex items-center gap-2 text-xl font-bold text-white outline-none" ref={heading} tabIndex={-1}>
+          <CheckCircleIcon aria-hidden="true" className="h-7 w-7 text-orange-500" />
+          Message sent!
+        </h3>
+        <p className="break-words [overflow-wrap:anywhere]">
+          Thanks{firstName && `, ${firstName}`}! Your message is on its way.
+        </p>
+        <p>I’ve automated quite a bit around here, but I still reply to emails myself.</p>
+        <button
+          className={buttonClasses}
+          onClick={() => {
+            restart.current = true;
+            setFirstName('');
+            setStatus('idle');
+          }}
+          type="button">
+          Send another message
+        </button>
+      </div>
+    );
+  }
 
   const inputClasses =
     'bg-neutral-700 border-0 focus:border-0 focus:outline-none focus:ring-1 focus:ring-orange-600 rounded-md placeholder:text-neutral-400 placeholder:text-sm text-neutral-200 text-sm';
@@ -58,6 +104,7 @@ const ContactForm: FC = memo(() => {
         maxLength={100}
         name="name"
         placeholder="Name"
+        ref={nameInput}
         required
         type="text"
       />
@@ -90,13 +137,12 @@ const ContactForm: FC = memo(() => {
       )}
       <button
         aria-describedby={endpoint ? undefined : 'draft-help'}
-        className="w-max rounded-full border-2 border-orange-600 bg-stone-900 px-4 py-2 text-sm font-medium text-white shadow-md outline-none hover:bg-stone-800 focus:ring-2 focus:ring-orange-600 focus:ring-offset-2 focus:ring-offset-stone-800"
+        className={buttonClasses}
         disabled={sending}
         type="submit">
         {endpoint ? (sending ? 'Sending…' : 'Send Message') : 'Open email draft'}
       </button>
       <p className="text-sm text-neutral-200" role="status">
-        {status === 'sent' && 'Thanks! Your message was accepted for delivery.'}
         {status === 'error' && `I couldn’t confirm delivery. Please email ${recipient.text} directly.`}
         {status === 'draft' && (
           <>
