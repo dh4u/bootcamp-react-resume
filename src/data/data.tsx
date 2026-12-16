@@ -78,12 +78,14 @@ export const heroData: Hero = {
   description: (
     <>
       <p className="text-xl font-semibold text-white sm:text-2xl">Senior Software Engineer</p>
-      <p className="text-sm font-medium text-orange-200 sm:text-lg">
-        AI-Native Development · Developer Productivity · Systems Modernization · Automation
+      <p className="text-sm font-medium text-orange-200 [text-wrap:balance] sm:text-lg">
+        AI-Native Development · Developer Productivity
+        <span className="hidden [@media(min-width:800px)]:inline"> · </span>
+        <span className="block [@media(min-width:800px)]:inline">Systems Modernization · Automation</span>
       </p>
       <p className="max-w-2xl text-base text-white sm:text-lg">
         I’ve spent over 20 years building software that automates everyday work.{' '}
-        <span className="md:block">Now I’m helping engineering teams automate how that software gets built.</span>
+        <span className="[@media(min-width:700px)]:block">Now I’m helping engineering teams automate how that software gets built.</span>
       </p>
     </>
   ),
