@@ -2,7 +2,7 @@ import {ArrowDownTrayIcon, ArrowTopRightOnSquareIcon, BuildingOffice2Icon, FlagI
 import {memo} from 'react';
 
 import GithubIcon from '../components/Icon/GithubIcon';
-import heroImage from '../images/dc.walter-reed.jpg';
+import heroImage from '../images/dc-metro.jpg';
 import portfolioCLRImage from '../images/portfolio/clr-intranet.png';
 import porfolioImage1 from '../images/portfolio/portfolio-1.jpg';
 import portfolioSiteImage from '../images/portfolio/scottharvey-dev.jpg';
@@ -79,7 +79,7 @@ export const heroData: Hero = {
   description: (
     <>
       <p className="text-xl font-semibold text-white sm:text-2xl">Senior Software Engineer</p>
-      <p className="text-sm font-medium text-orange-200 [text-wrap:balance] sm:text-lg">
+      <p className="text-[clamp(11px,3.3vw,14px)] font-medium text-orange-200 [text-wrap:balance] [@media(min-width:800px)]:text-lg">
         AI-Native Development · Developer Productivity
         <span className="hidden [@media(min-width:800px)]:inline"> · </span>
         <span className="block [@media(min-width:800px)]:inline">Systems Modernization · Automation</span>
