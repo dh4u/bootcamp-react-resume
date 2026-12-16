@@ -20,7 +20,18 @@ const Footer: FC = memo(() => (
         <Socials />
       </div>
 
-      <span className="text-sm text-neutral-700">© Copyright {currentYear} Scott Harvey</span>
+      <div className="space-y-1 text-center text-sm text-neutral-400">
+        <p>© {currentYear} Scott Harvey</p>
+        <p>
+          Metro photo by{' '}
+          <a
+            className="underline underline-offset-4 hover:text-white"
+            href="https://pixabay.com/photos/train-metro-transit-lines-dc-7694919/">
+            Sam Jotham Sutharson
+          </a>{' '}
+          via Pixabay
+        </p>
+      </div>
     </div>
   </div>
 ));
