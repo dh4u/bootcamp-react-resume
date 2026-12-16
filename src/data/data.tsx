@@ -827,8 +827,8 @@ export const experience: TimelineItem[] = [
           brought purchasing, expense reporting, and time tracking together using ColdFusion, JavaScript, and SQL Server.
         </li>
         <li>
-          <strong>Government contracting.</strong> I replaced daily paper timesheets with an electronic timekeeping
-          system that a Defense Contract Audit Agency auditor signed off on.
+          <strong>Government contracting.</strong> I designed and built a custom electronic timekeeping system that
+          replaced daily paper timesheets and received sign-off from a Defense Contract Audit Agency auditor.
         </li>
         <li>
           <strong>Technical leadership.</strong> As the intranet grew, I established coding standards and mentored
