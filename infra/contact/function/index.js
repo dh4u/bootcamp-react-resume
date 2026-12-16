@@ -40,7 +40,8 @@ exports.handler = async ({headers, body, isBase64Encoded}) => {
       }),
     );
     return {statusCode: 204};
-  } catch {
+  } catch (error) {
+    console.error('SES delivery failed', error.name, error.$metadata?.requestId);
     return {statusCode: 502};
   }
 };
