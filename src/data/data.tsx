@@ -1,4 +1,5 @@
-import {ArrowDownTrayIcon, BuildingOffice2Icon, FlagIcon, MapIcon, SparklesIcon} from '@heroicons/react/24/outline';
+import {ArrowDownTrayIcon, ArrowTopRightOnSquareIcon, BuildingOffice2Icon, FlagIcon, MapIcon, SparklesIcon} from '@heroicons/react/24/outline';
+import {memo} from 'react';
 
 import GithubIcon from '../components/Icon/GithubIcon';
 import heroImage from '../images/dc.walter-reed.jpg';
@@ -30,10 +31,9 @@ import {
  * Page meta data
  */
 export const homePageMeta: HomepageMeta = {
-  title: 'Scott Harvey - Software Engineer',
+  title: 'Scott Harvey - Senior Software Engineer',
   description:
-    'Personal portfolio and resume of Scott Harvey, a software engineer based in ' +
-    'Washington DC with 20+ years of experience across the full stack.',
+    'Washington, DC senior software engineer with 20+ years in full-stack development, now focused on AI-native development, developer productivity and systems modernization.',
 };
 
 /**
@@ -45,6 +45,8 @@ export const SectionId = {
   Contact: 'contact',
   Portfolio: 'portfolio',
   Resume: 'resume',
+  Experience: 'experience',
+  Education: 'education',
   Skills: 'skills',
   Stats: 'stats',
   Testimonials: 'testimonials',
@@ -60,15 +62,15 @@ export const heroData: Hero = {
   name: `I'm Scott Harvey.`,
   description: (
     <>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I'm a Washington, DC based <strong className="text-stone-100">Software Engineer</strong> with over two decades
-        of experience building web applications — from enterprise ColdFusion and SQL systems to modern full-stack
-        JavaScript and mobile apps.
+      <p className="text-xl font-semibold text-white sm:text-2xl">Senior Software Engineer</p>
+      <p className="text-sm font-medium text-orange-200 [text-wrap:balance] sm:text-lg">
+        AI-Native Development · Developer Productivity
+        <span className="hidden [@media(min-width:800px)]:inline"> · </span>
+        <span className="block [@media(min-width:800px)]:inline">Systems Modernization · Automation</span>
       </p>
-      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        Currently building production software at a <strong className="text-stone-100">cannabis company</strong>. In my
-        free time you can catch me <strong className="text-stone-100">cooking</strong> or strumming my{' '}
-        <strong className="text-stone-100">guitar</strong>.
+      <p className="max-w-2xl text-base text-white sm:text-lg">
+        I’ve spent over 20 years building software that automates everyday work.{' '}
+        <span className="[@media(min-width:700px)]:block">Now I’m helping engineering teams automate how that software gets built.</span>
       </p>
     </>
   ),
@@ -93,11 +95,13 @@ export const heroData: Hero = {
 export const aboutData: About = {
   profileImage0Src: profilepic0,
   profileImage1Src: profilepic1,
-  description: `Outside of work I value spending time with and traveling with my partner
-  — I've been fortunate enough to visit about 30 countries on 6 continents.
-  Professionally, I value a sense of ownership and working on projects that make a
-  difference. I really enjoy the challenge of automating processes and love the reward
-  of stakeholders telling me how much time and effort my work has saved them.`,
+  description: `I’m a full-stack engineer based in Washington, DC. I’ve always enjoyed finding ways to
+  automate repetitive tasks and make people’s jobs a little easier.
+  <br /><br />These days, that includes my own. After more than two decades in software development, I find
+  myself just as interested in improving how software gets built as I am in building the software itself.
+  Exploring the possibilities of AI has reinvigorated my enthusiasm for the craft.
+  <br /><br />Outside of work, I enjoy cooking, playing guitar, and traveling with my partner. I’ve been
+  fortunate enough to visit about 30 countries across six continents, most recently Greece!`,
   aboutItems: [
     {label: 'Location', text: 'Washington, DC', Icon: MapIcon, href: 'https://maps.app.goo.gl/AC666547e7RVKBNx9'},
     {label: 'Nationality', text: 'USA', Icon: FlagIcon, href: 'https://maps.app.goo.gl/dxWKyQukyviLakEb6'},
@@ -106,7 +110,7 @@ export const aboutData: About = {
       label: 'Employment',
       text: 'A Cannabis Company',
       Icon: BuildingOffice2Icon,
-      href: 'https://www.holisticindustries.com',
+      href: '',
     },
   ],
 };
@@ -116,66 +120,28 @@ export const aboutData: About = {
  */
 export const skills: SkillGroup[] = [
   {
-    name: 'Frontend development',
-    skills: [
-      {name: 'HTML', level: 10},
-      {name: 'CSS', level: 8},
-      {name: 'JavaScript', level: 9},
-      {name: 'jQuery', level: 9},
-      {name: 'Vue / Nuxt', level: 8},
-      {name: 'React', level: 7},
-      {name: 'Next.js', level: 7},
-      {name: 'TypeScript', level: 7},
-      {name: 'Bootstrap', level: 8},
-      {name: 'Tailwind CSS', level: 6},
-    ],
+    name: 'AI-native development',
+    description: 'Claude Code skills, agent coordination, custom Model Context Protocol (MCP) servers and code review.',
   },
   {
-    name: 'Backend development',
-    skills: [
-      {name: 'ColdFusion', level: 10},
-      {name: 'C# / .NET', level: 7},
-      {name: 'Node.js', level: 7},
-      {name: 'Express', level: 7},
-      {name: 'PHP', level: 5},
-      {name: 'Ruby on Rails', level: 5},
-    ],
+    name: 'Developer productivity',
+    description: 'Workflow automation, reusable migration guides, automated review and continuous integration checks.',
   },
   {
-    name: 'Mobile development',
-    skills: [{name: 'React Native', level: 6}],
+    name: 'Systems modernization',
+    description: 'Incremental framework upgrades, API integration, data modeling and staged releases.',
   },
   {
-    name: 'Databases',
-    skills: [
-      {name: 'MS SQL Server', level: 10},
-      {name: 'Oracle', level: 8},
-      {name: 'MongoDB', level: 8},
-      {name: 'PostgreSQL', level: 6},
-    ],
+    name: 'Quality and reliability',
+    description: 'Root cause analysis, independent data validation, production monitoring and release verification.',
   },
   {
-    name: 'CMS & static site generators',
-    skills: [
-      {name: 'HubSpot CMS', level: 8},
-      {name: 'Jekyll / Liquid', level: 6},
-    ],
+    name: 'Technical leadership',
+    description: 'Mentoring developers, setting engineering standards and helping teams adopt AI tools.',
   },
   {
-    name: 'Developer tools',
-    skills: [
-      {name: 'Git / GitHub', level: 8},
-      {name: 'Subversion', level: 9},
-      {name: 'Jira', level: 9},
-      {name: 'Bamboo', level: 7},
-      {name: 'Splunk', level: 7},
-      {name: 'Trello', level: 8},
-      {name: 'Asana', level: 7},
-    ],
-  },
-  {
-    name: 'Spoken languages',
-    skills: [{name: 'English', level: 10}],
+    name: 'Full-stack engineering',
+    description: 'TypeScript, Vue, React, React Native, C#/.NET, SQL Server, PostgreSQL and AWS.',
   },
 ];
 
@@ -306,65 +272,77 @@ export const education: TimelineItem[] = [
     location: 'HyperionDev',
     url: 'https://www.hyperiondev.com/',
     title: 'Full Stack Web Developer Certificate',
-    content: (
-      <p>
-        Full-stack development using the <strong>MERN</strong> stack — <strong>MongoDB, Express, Node.js,</strong> and{' '}
-        <strong>React</strong>. Covered HTML, CSS, Bootstrap 4, modern JavaScript (ES6+), and RESTful API development.
-      </p>
-    ),
   },
   {
-    date: 'July 2010',
+    date: '2008',
     location: 'Adobe Inc.',
     url: '',
-    title: 'Adobe Certified Expert — ColdFusion',
-    content: (
-      <p>
-        Professional certification validating expert-level knowledge of Adobe ColdFusion for enterprise web application
-        development.
-      </p>
-    ),
-  },
-  {
-    date: 'March 2003',
-    location: 'Project Management Institute',
-    url: '',
-    title: 'Hands-on IT Project Management',
-    content: (
-      <p>Practical IT project management training covering planning, execution, and delivery of technology projects.</p>
-    ),
+    title: 'Adobe Certified Expert in ColdFusion',
   },
   {
     date: 'Summer 2007',
     location: 'Corcoran College of Art and Design',
     url: '',
     title: 'Introduction to Graphic Design',
-    content: <p>Foundational graphic design coursework informing UI sensibility and visual communication.</p>,
+  },
+  {
+    date: '2005',
+    location: 'Project Management Institute',
+    url: '',
+    title: 'Hands-on IT Project Management',
   },
   {
     date: '1992\u20131995',
-    location: 'Carnegie Mellon University',
+    location: 'Coursework toward a degree',
     url: '',
-    title: 'Mellon College of Sciences',
-    content: <p>Attended the Mellon College of Sciences at Carnegie Mellon University.</p>,
+    title: 'Carnegie Mellon University',
   },
 ];
+
+const ProjectLink = memo(function ProjectLink({href, name}: {href: string; name: string}) {
+  return (
+    <a
+      className="text-neutral-700 underline-offset-4 hover:underline hover:decoration-orange-500"
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank">
+      {name}.
+      <ArrowTopRightOnSquareIcon aria-hidden="true" className="ml-1 inline-block h-4 w-4 align-text-top text-orange-500" />
+    </a>
+  );
+});
 
 export const experience: TimelineItem[] = [
   {
     date: 'July 2021 - Present',
     location: 'A Cannabis Company',
-    url: 'https://www.holisticindustries.com',
+    url: '',
     title: 'Senior Software Engineer',
     content: (
-      <p>
-        C# | Vue | TypeScript | React Native | MS SQL Server
-        <br />
-        Full-stack software engineer delivering production web and mobile applications. Building and maintaining
-        internal tools including a React Native mobile app supporting inventory management, delivery logistics, and
-        pack-and-pull fulfillment workflows. Front-end development with Vue and TypeScript, back-end API development
-        with C# and .NET, and database work with SQL Server.
-      </p>
+      <div className="space-y-4 text-left">
+        <p>
+          I build web and mobile tools for cultivation, inventory, fulfillment, and delivery. I also develop AI
+          workflows that help us modernize our applications while we continue delivering new features.
+        </p>
+        <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+          <li>
+            <strong>Cultivation planning and tracking.</strong> I’m building tools that help cultivation teams plan
+            growing cycles, track growth phases, manage canopy space, and evaluate harvest yields across cultivars.
+          </li>
+          <li>
+            <strong>Vue 3 migrations.</strong> Led the migration of eight application modules and their shared
+            foundation library. Developed a reusable Claude Code skill to standardize and automate subsequent migrations.
+          </li>
+          <li>
+            <strong>Data quality.</strong> I established a testing standard that checks analytics results against
+            independent SQL queries so a bug in the application can’t also produce the expected test result.
+          </li>
+          <li>
+            <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to selected
+            data while limiting what they can request.
+          </li>
+        </ul>
+      </div>
     ),
   },
   {
@@ -373,27 +351,49 @@ export const experience: TimelineItem[] = [
     url: 'https://ethicode.org/',
     title: 'Software Engineer',
     content: (
-      <p>
-        NextJS | HTML | CSS <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://foodprintcalculator.com/" rel="noopener noreferrer" target="_blank">FOOD·E</a> - Full-stack development with NextJS and MongoDB on a project to calculate the environmental impact of
-        your meals.
-        <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.ethicode.org" rel="noopener noreferrer" target="_blank">Ethicode website</a> - Development and maintenance.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <ProjectLink href="https://foodprintcalculator.com/" name="FOOD·E" />
+          </strong>{' '}
+          I built features for a meal impact calculator using Next.js and MongoDB, including tools to edit and remove
+          ingredients.
+        </li>
+        <li>
+          <strong>
+            <ProjectLink href="https://www.ethicode.org" name="Ethicode website" />
+          </strong>{' '}
+          I migrated the site from Vue to Next.js and maintained it after the move.
+        </li>
+      </ul>
     ),
   },
   {
     date: '2020 - 2021',
-    location: 'Goodbeast (Autonomy Coop)',
+    location: 'Autonomy Coop (now Goodbeast)',
     url: 'https://goodbeast.com/',
     title: 'Web Developer',
     content: (
-      <p>
-        VueJS | HTML | CSS <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.crankyuncle.com" rel="noopener noreferrer" target="_blank">Cranky Uncle mobile app</a> - Mobile development in VueJS, HTML, and CSS <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://rogueorigin.com/" rel="noopener noreferrer" target="_blank">Rogue Origin</a> - Developing and maintaining responsive front-end web pages and marketing emails <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.socialsolutions.biz/" rel="noopener noreferrer" target="_blank">Social Solutions</a> - Website development and maintenance.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <ProjectLink href="https://www.crankyuncle.com" name="Cranky Uncle" />
+          </strong>{' '}
+          I built interactive quiz components for the mobile app using Vue, HTML, and CSS.
+        </li>
+        <li>
+          <strong>
+            <ProjectLink href="https://rogueorigin.com/" name="Rogue Origin" />
+          </strong>{' '}
+          I developed responsive web pages and marketing emails.
+        </li>
+        <li>
+          <strong>
+            <ProjectLink href="https://www.socialsolutions.biz/" name="Social Solutions" />
+          </strong>{' '}
+          I maintained the website and fixed bugs.
+        </li>
+      </ul>
     ),
   },
   {
@@ -402,12 +402,17 @@ export const experience: TimelineItem[] = [
     url: 'https://www.agencyq.com/',
     title: 'Freelance Web Developer',
     content: (
-      <p>
-        JavaScript | HTML | CSS | HubSpot CMS
-        <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.agencyq.com/" rel="noopener noreferrer" target="_blank">agencyQ.com</a> - Developing responsive JavaScript, HTML, and CSS modules in HubSpot CMS. <br />
-        Developed and implemented HTML email templates in Salesforce Pardot.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <ProjectLink href="https://www.agencyq.com/" name="agencyQ.com" />
+          </strong>{' '}
+          I built responsive HubSpot CMS modules with JavaScript, HTML, and CSS.
+        </li>
+        <li>
+          <strong>Email campaigns.</strong> I created HTML email templates in Salesforce Pardot.
+        </li>
+      </ul>
     ),
   },
   {
@@ -416,13 +421,42 @@ export const experience: TimelineItem[] = [
     url: 'https://www.nobletechinc.com/',
     title: 'Database Developer',
     content: (
-      <p>
-        MS SQL Server
-        <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.workersrights.org/" rel="noopener noreferrer" target="_blank">Workers Rights Consortium</a> - Performing data management tasks using MS SQL, including database backups, data
-        loads, data validation, and report writing. Assisting with database design and modeling, stored procedure
-        writing, and interface support.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <ProjectLink href="https://www.workersrights.org/" name="Workers Rights Consortium" />
+          </strong>{' '}
+          I managed SQL Server backups, loaded and validated data, and wrote reports.
+        </li>
+        <li>
+          <strong>Database development.</strong> I helped design data models, write stored procedures, and support
+          application interfaces.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    date: '2003 - 2018',
+    location: 'Selected earlier roles',
+    url: '',
+    title: 'Senior Software Engineer & Senior Web Developer',
+    content: (
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>Council for Logistics Research.</strong> I mentored junior developers and automated purchasing,
+          expense reporting, and time tracking.
+        </li>
+        <li>
+          <strong>
+            <ProjectLink href="https://pluribusdigital.com/" name="STSI (now Pluribus Digital)" />
+          </strong>{' '}
+          I worked on a federal system for tracking background investigations.
+        </li>
+        <li>
+          <strong>Association of American Medical Colleges.</strong> I developed survey and reporting tools for medical
+          schools, faculty, and students.
+        </li>
+      </ul>
     ),
   },
 ];
@@ -456,7 +490,13 @@ export const testimonial: TestimonialSection = {
  */
 export const contact: ContactSection = {
   headerText: 'Get in touch.',
-  description: 'Shoot me a line.',
+  description: (
+    <>
+      <span className="block">Have a project or opportunity in mind?</span>
+      <span className="block">Curious about AI-assisted development?</span>
+      <span className="mt-2 block font-semibold text-orange-400">Let’s talk.</span>
+    </>
+  ),
   items: [
     {
       type: ContactType.Email,

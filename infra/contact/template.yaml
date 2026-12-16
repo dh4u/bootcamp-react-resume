@@ -1,0 +1,79 @@
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  Sender:
+    Type: String
+    Default: contact@scottharvey.dev
+    AllowedValues:
+      - contact@scottharvey.dev
+Resources:
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 3
+        ThrottlingRateLimit: 0.1
+      CorsConfiguration:
+        AllowOrigins:
+          - https://portfolio.scottharvey.dev
+          - https://scottharvey.dev
+        AllowHeaders: [content-type]
+        AllowMethods: [POST]
+  Contact:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.handler
+      CodeUri: function/
+      MemorySize: 128
+      Timeout: 8
+      Environment:
+        Variables:
+          SENDER: {Ref: Sender}
+          RECIPIENT: scott.harvey@outlook.com
+      FunctionName: resume-contact-Contact-api
+      Role: {Fn::GetAtt: [ExecutionRole, Arn]}
+      Events:
+        Submit:
+          Type: HttpApi
+          Properties:
+            ApiId: {Ref: Api}
+            Path: /contact
+            Method: POST
+  ContactLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/resume-contact-Contact-api
+      RetentionInDays: 14
+  ExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ContactDelivery
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: {Fn::GetAtt: [ContactLogs, Arn]}
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource:
+                  - {Fn::Sub: 'arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/scottharvey.dev'}
+                  - {Fn::Sub: 'arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/${Sender}'}
+                  - {Fn::Sub: 'arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/scott.harvey@outlook.com'}
+                Condition:
+                  StringEquals:
+                    ses:FromAddress: {Ref: Sender}
+                  ForAllValues:StringEquals:
+                    ses:Recipients: scott.harvey@outlook.com
+                  'Null':
+                    ses:Recipients: 'false'
+Outputs:
+  Endpoint:
+    Value: {Fn::Sub: 'https://${Api}.execute-api.${AWS::Region}.amazonaws.com/contact'}

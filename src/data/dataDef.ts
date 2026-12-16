@@ -64,15 +64,9 @@ export interface Stat {
  * Skills section
  */
 
-export interface Skill {
-  name: string;
-  level: number;
-  max?: number;
-}
-
 export interface SkillGroup {
   name: string;
-  skills: Skill[];
+  description: string;
 }
 
 /**
@@ -127,8 +121,7 @@ export interface TimelineItem {
   location: string;
   url: string;
   title: string;
-  content: JSX.Element;
-  //content: string;
+  content?: JSX.Element;
 }
 
 /**
@@ -150,7 +143,7 @@ export interface Testimonial {
  */
 export interface ContactSection {
   headerText?: string;
-  description: string;
+  description: JSX.Element;
   items: ContactItem[];
 }
 
