@@ -3,6 +3,7 @@ const ses = new SESv2Client({maxAttempts: 1});
 const subjects = new Map([
   ['https://portfolio.scottharvey.dev', 'Portfolio inquiry | scottharvey.dev'],
   ['https://scottharvey.dev', 'Resume inquiry | scottharvey.dev'],
+  ['https://www.scottharvey.dev', 'Resume inquiry | scottharvey.dev'],
 ]);
 
 exports.handler = async ({headers, body, isBase64Encoded}) => {
