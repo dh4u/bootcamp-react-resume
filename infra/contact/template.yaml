@@ -65,6 +65,7 @@ Resources:
                 Action: ses:SendEmail
                 Resource:
                   - {Fn::Sub: 'arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/scottharvey.dev'}
+                  - {Fn::Sub: 'arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/${Sender}'}
                   - {Fn::Sub: 'arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/scott.harvey@outlook.com'}
                 Condition:
                   StringEquals:
