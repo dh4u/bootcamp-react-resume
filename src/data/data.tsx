@@ -124,7 +124,7 @@ export const aboutData: About = {
     {label: 'Interests', text: 'Compassion, Music, Cooking', Icon: SparklesIcon, href: ''},
     {
       label: 'Employment',
-      text: 'A Cannabis Company',
+      text: 'A Multi-State Cannabis Operator',
       Icon: BuildingOffice2Icon,
       href: '',
     },
@@ -137,27 +137,27 @@ export const aboutData: About = {
 export const skills: SkillGroup[] = [
   {
     name: 'AI-native development',
-    description: 'Claude Code skills, agent coordination, custom Model Context Protocol (MCP) servers and code review.',
+    description: 'Claude Code skills, agent coordination, custom Model Context Protocol (MCP) servers, and code review.',
   },
   {
     name: 'Developer productivity',
-    description: 'Workflow automation, reusable migration guides, automated review and continuous integration checks.',
+    description: 'Workflow automation, reusable migration guides, automated review, and continuous integration checks.',
   },
   {
     name: 'Systems modernization',
-    description: 'Incremental framework upgrades, API integration, data modeling and staged releases.',
+    description: 'Incremental framework upgrades, API integration, data modeling, and staged releases.',
   },
   {
     name: 'Quality and reliability',
-    description: 'Root cause analysis, independent data validation, production monitoring and release verification.',
+    description: 'Root cause analysis, independent data validation, production monitoring, and release verification.',
   },
   {
     name: 'Technical leadership',
-    description: 'Mentoring developers, setting engineering standards and helping teams adopt AI tools.',
+    description: 'Mentoring developers, setting engineering standards, and helping teams adopt AI tools.',
   },
   {
     name: 'Full-stack engineering',
-    description: 'TypeScript, Vue, React, React Native, C#/.NET, SQL Server, PostgreSQL and AWS.',
+    description: 'TypeScript, Vue, React, React Native, C#/.NET, SQL Server, PostgreSQL, Oracle, and AWS.',
   },
 ];
 
@@ -652,23 +652,25 @@ const ProjectLink = memo(function ProjectLink({href, name}: {href: string; name:
 export const experience: TimelineItem[] = [
   {
     date: 'July 2021 - Present',
-    location: 'A Cannabis Company',
+    location: 'A Multi-State Cannabis Operator',
     url: '',
     title: 'Senior Software Engineer',
     content: (
       <div className="space-y-4 text-left">
         <p>
-          I build web and mobile tools for cultivation, inventory, fulfillment, and delivery. I also develop AI
-          workflows that help us modernize our applications while we continue delivering new features.
+          I build web and mobile applications that support cultivation, inventory, fulfillment, and delivery across a
+          multi-state cannabis operation. My work spans TypeScript, Vue, React Native, C#/.NET, and PostgreSQL.
         </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
           <li>
-            <strong>Cultivation planning and tracking.</strong> I’m building tools that help cultivation teams plan
-            growing cycles, track growth phases, manage canopy space, and evaluate harvest yields across cultivars.
+            <strong>Cultivation planning and tracking.</strong> I’m building tools with Vue, TypeScript, and C#/.NET that
+            help cultivation teams plan growing cycles, track growth phases, manage canopy space, and evaluate harvest
+            yields across cultivars.
           </li>
           <li>
             <strong>Vue 3 migrations.</strong> Led the migration of eight application modules and their shared
-            foundation library. Developed a reusable Claude Code skill to standardize and automate subsequent migrations.
+            foundation library. Developed a reusable Claude Code skill to standardize and automate subsequent
+            migrations.
           </li>
           <li>
             <strong>Data quality.</strong> I established a testing standard that checks analytics results against
@@ -683,115 +685,154 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: '2020 - 2021',
-    location: 'Ethicode',
-    url: 'https://ethicode.org/',
-    title: 'Software Engineer',
-    content: (
-      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
-        <li>
-          <strong>
-            <ProjectLink href="https://foodprintcalculator.com/" name="FOOD·E" />
-          </strong>{' '}
-          I built features for a meal impact calculator using Next.js and MongoDB, including tools to edit and remove
-          ingredients.
-        </li>
-        <li>
-          <strong>
-            <ProjectLink href="https://www.ethicode.org" name="Ethicode website" />
-          </strong>{' '}
-          I migrated the site from Vue to Next.js and maintained it after the move.
-        </li>
-      </ul>
-    ),
-  },
-  {
-    date: '2020 - 2021',
-    location: 'Autonomy Coop (now Goodbeast)',
-    url: 'https://goodbeast.com/',
-    title: 'Web Developer',
-    content: (
-      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
-        <li>
-          <strong>
-            <ProjectLink href="https://www.crankyuncle.com" name="Cranky Uncle" />
-          </strong>{' '}
-          I built interactive quiz components for the mobile app using Vue, HTML, and CSS.
-        </li>
-        <li>
-          <strong>
-            <ProjectLink href="https://rogueorigin.com/" name="Rogue Origin" />
-          </strong>{' '}
-          I developed responsive web pages and marketing emails.
-        </li>
-        <li>
-          <strong>
-            <ProjectLink href="https://www.socialsolutions.biz/" name="Social Solutions" />
-          </strong>{' '}
-          I maintained the website and fixed bugs.
-        </li>
-      </ul>
-    ),
-  },
-  {
-    date: '2019 - 2020',
-    location: 'Agency Q',
-    url: 'https://www.agencyq.com/',
-    title: 'Freelance Web Developer',
-    content: (
-      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
-        <li>
-          <strong>
-            <ProjectLink href="https://www.agencyq.com/" name="agencyQ.com" />
-          </strong>{' '}
-          I built responsive HubSpot CMS modules with JavaScript, HTML, and CSS.
-        </li>
-        <li>
-          <strong>Email campaigns.</strong> I created HTML email templates in Salesforce Pardot.
-        </li>
-      </ul>
-    ),
-  },
-  {
-    date: '2019 - 2020',
-    location: 'Nobel Technologies, Inc',
-    url: 'https://www.nobletechinc.com/',
-    title: 'Database Developer',
-    content: (
-      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
-        <li>
-          <strong>
-            <ProjectLink href="https://www.workersrights.org/" name="Workers Rights Consortium" />
-          </strong>{' '}
-          I managed SQL Server backups, loaded and validated data, and wrote reports.
-        </li>
-        <li>
-          <strong>Database development.</strong> I helped design data models, write stored procedures, and support
-          application interfaces.
-        </li>
-      </ul>
-    ),
-  },
-  {
-    date: '2003 - 2018',
-    location: 'Selected earlier roles',
+    date: '2019 - 2021',
+    location: 'Multiple clients',
     url: '',
-    title: 'Senior Software Engineer & Senior Web Developer',
+    title: 'Freelance Web & Database Developer',
+    content: (
+      <div className="space-y-5">
+        <div className="space-y-2">
+          <h3 className="font-semibold">
+            <a className="link" href="https://ethicode.org/" rel="noopener noreferrer" target="_blank">
+              Ethicode
+            </a>
+            <span className="ml-2 inline-block text-sm font-normal">2020 - 2021</span>
+          </h3>
+          <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+            <li>
+              <strong>
+                <ProjectLink href="https://foodprintcalculator.com/" name="FOOD·E" />
+              </strong>{' '}
+              I built features for a meal impact calculator using Next.js and MongoDB, including tools to edit and
+              remove ingredients.
+            </li>
+            <li>
+              <strong>
+                <ProjectLink href="https://www.ethicode.org" name="Ethicode website" />
+              </strong>{' '}
+              I migrated the site from Vue to Next.js and maintained it after the move.
+            </li>
+          </ul>
+        </div>
+        <div className="space-y-2">
+          <h3 className="font-semibold">
+            <a className="link" href="https://goodbeast.com/" rel="noopener noreferrer" target="_blank">
+              Autonomy Coop (now Goodbeast)
+            </a>
+            <span className="ml-2 inline-block text-sm font-normal">2020 - 2021</span>
+          </h3>
+          <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+            <li>
+              <strong>
+                <ProjectLink href="https://www.crankyuncle.com" name="Cranky Uncle" />
+              </strong>{' '}
+              I built interactive quiz components for the mobile app using Vue, HTML, and CSS.
+            </li>
+            <li>
+              <strong>
+                <ProjectLink href="https://rogueorigin.com/" name="Rogue Origin" />
+              </strong>{' '}
+              I developed responsive web pages and marketing emails.
+            </li>
+            <li>
+              <strong>
+                <ProjectLink href="https://www.socialsolutions.biz/" name="Social Solutions" />
+              </strong>{' '}
+              I maintained the website and fixed bugs.
+            </li>
+          </ul>
+        </div>
+        <div className="space-y-2">
+          <h3 className="font-semibold">
+            <a className="link" href="https://www.agencyq.com/" rel="noopener noreferrer" target="_blank">
+              Agency Q
+            </a>
+            <span className="ml-2 inline-block text-sm font-normal">2019 - 2020</span>
+          </h3>
+          <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+            <li>
+              <strong>
+                <ProjectLink href="https://www.agencyq.com/" name="agencyQ.com" />
+              </strong>{' '}
+              I built responsive HubSpot CMS modules with JavaScript, HTML, and CSS.
+            </li>
+            <li>
+              <strong>Email campaigns.</strong> I created HTML email templates in Salesforce Pardot.
+            </li>
+          </ul>
+        </div>
+        <div className="space-y-2">
+          <h3 className="font-semibold">
+            <a className="link" href="https://www.nobletechinc.com/" rel="noopener noreferrer" target="_blank">
+              Nobel Technologies, Inc
+            </a>
+            <span className="ml-2 inline-block text-sm font-normal">2019 - 2020</span>
+          </h3>
+          <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+            <li>
+              <strong>
+                <ProjectLink href="https://www.workersrights.org/" name="Workers Rights Consortium" />
+              </strong>{' '}
+              I managed SQL Server backups, loaded and validated data, and wrote reports.
+            </li>
+            <li>
+              <strong>Database development.</strong> I helped design data models, write stored procedures, and support
+              application interfaces.
+            </li>
+          </ul>
+        </div>
+      </div>
+    ),
+  },
+  {
+    date: '2016 - 2018',
+    location: 'Association of American Medical Colleges',
+    url: '',
+    title: 'Senior Software Engineer',
     content: (
       <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
         <li>
-          <strong>Council for Logistics Research.</strong> I mentored junior developers and automated purchasing,
-          expense reporting, and time tracking.
+          <strong>Medical education surveys.</strong> I used ColdFusion, JavaScript, and Oracle to develop survey and
+          reporting tools for medical schools, faculty, and students, including GME Track and the Faculty Salary Survey.
         </li>
         <li>
-          <strong>
-            <ProjectLink href="https://pluribusdigital.com/" name="STSI (now Pluribus Digital)" />
-          </strong>{' '}
-          I worked on a federal system for tracking background investigations.
+          <strong>Custom reporting.</strong> I created reports tailored to individual clients’ needs.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    date: '2015 - 2016',
+    location: 'STSI (now Pluribus Digital)',
+    url: 'https://pluribusdigital.com/',
+    title: 'Senior Software Developer',
+    content: (
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>Federal background investigations.</strong> I maintained the EPA’s Personnel Security System using
+          ColdFusion, JavaScript, and Oracle. I analyzed, tested, and deployed more than 40 production changes.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    date: '2003 - 2014',
+    location: 'Council for Logistics Research',
+    url: '',
+    title: 'Senior Web Developer',
+    content: (
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>Enterprise intranet.</strong> Over 11 years at CLR, I built and maintained The Eye, an intranet that
+          brought purchasing, expense reporting, and time tracking together using ColdFusion, JavaScript, and SQL Server.
         </li>
         <li>
-          <strong>Association of American Medical Colleges.</strong> I developed survey and reporting tools for medical
-          schools, faculty, and students.
+          <strong>Government contracting.</strong> I replaced daily paper timesheets with an electronic timekeeping
+          system that a Defense Contract Audit Agency auditor signed off on.
+        </li>
+        <li>
+          <strong>Technical leadership.</strong> As the intranet grew, I established coding standards and mentored
+          junior developers.
         </li>
       </ul>
     ),
