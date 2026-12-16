@@ -1,0 +1,46 @@
+const {SESv2Client, SendEmailCommand} = require('@aws-sdk/client-sesv2');
+const ses = new SESv2Client({maxAttempts: 1});
+const origins = ['https://portfolio.scottharvey.dev', 'https://scottharvey.dev'];
+
+exports.handler = async ({headers, body, isBase64Encoded}) => {
+  if (!origins.includes(headers.origin)) return {statusCode: 403};
+  if (isBase64Encoded || !body || body.length > 4096 || !/^application\/json(;|$)/i.test(headers['content-type'])) {
+    return {statusCode: 400};
+  }
+  let data;
+  try {
+    data = JSON.parse(body);
+  } catch {
+    return {statusCode: 400};
+  }
+  const {name, email, message, website} = data || {};
+  if (
+    website ||
+    ![name, email, message].every(v => typeof v === 'string' && v.trim()) ||
+    name.length > 100 ||
+    /[\r\n]/.test(name) ||
+    message.length > 250 ||
+    email.length > 254 ||
+    !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)
+  )
+    return {statusCode: 400};
+
+  try {
+    await ses.send(
+      new SendEmailCommand({
+        FromEmailAddress: process.env.SENDER,
+        Destination: {ToAddresses: [process.env.RECIPIENT]},
+        ReplyToAddresses: [email],
+        Content: {
+          Simple: {
+            Subject: {Data: 'Website inquiry'},
+            Body: {Text: {Data: name + ' <' + email + '>\n\n' + message, Charset: 'UTF-8'}},
+          },
+        },
+      }),
+    );
+    return {statusCode: 204};
+  } catch {
+    return {statusCode: 502};
+  }
+};
