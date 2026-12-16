@@ -1,7 +1,7 @@
 import {ArrowTopRightOnSquareIcon, ChevronDownIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import Image from 'next/image';
-import {FC, memo, ReactNode, useRef, useState} from 'react';
+import {FC, memo, ReactNode, useId, useRef, useState} from 'react';
 
 import {caseStudies, SectionId, typedPortfolioItems} from '../../data/data';
 import {PaidProject, Project} from '../../data/dataDef';
@@ -79,6 +79,7 @@ const ProjectGallery: FC<{projects: GalleryProject[]}> = memo(({projects}) => (
 ));
 
 const ProjectThumbnail: FC<{project: GalleryProject}> = memo(({project}) => {
+  const descriptionId = useId();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useDetectOutsideClick(ref, () => setOpen(false));
@@ -86,6 +87,7 @@ const ProjectThumbnail: FC<{project: GalleryProject}> = memo(({project}) => {
   return (
     <div ref={ref}>
       <button
+        aria-describedby={descriptionId}
         aria-expanded={open}
         aria-label={project.title}
         className="group relative block aspect-square w-full overflow-hidden rounded focus-visible:ring-2 focus-visible:ring-orange-400"
@@ -104,9 +106,12 @@ const ProjectThumbnail: FC<{project: GalleryProject}> = memo(({project}) => {
           className={classNames(
             'absolute inset-0 flex flex-col items-center justify-center bg-neutral-900/95 p-2 text-xs text-neutral-300 transition-opacity',
             open ? 'opacity-100' : 'opacity-0 [@media(hover:hover)]:group-hover:opacity-100',
-          )}>
-          {'description' in project ? project.description : project.overlayText}
-          {project.technology && <span className="mt-2 hidden text-orange-300 sm:block">{project.technology}</span>}
+          )}
+          id={descriptionId}>
+          {'description' in project ? project.description : project.overlayText}{' '}
+          {project.technology && (
+            <span className="sr-only text-orange-300 sm:not-sr-only sm:mt-2 sm:block">{project.technology}</span>
+          )}
         </span>
       </button>
       <div className="mt-1 flex items-start gap-2 px-1 text-xs font-semibold text-neutral-300">
