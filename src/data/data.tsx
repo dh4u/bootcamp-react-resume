@@ -334,17 +334,17 @@ export const experience: TimelineItem[] = [
           </li>
           <li>
             <strong>Vue 3 migrations.</strong> I led an incremental Vue 2 to Vue 3 modernization, migrating eight
-            feature modules and their shared foundation library. I developed a reusable, nine-phase Claude Code
-            skill incorporating behavioral verification, automated checks and lessons learned from previous
-            migrations. I packaged the workflow as an internal plugin for team use.
+            feature modules and their shared foundation library. I developed a reusable, nine-phase Claude Code skill
+            incorporating behavioral verification, automated checks and lessons learned from previous migrations. I
+            packaged the workflow as an internal plugin for team use.
           </li>
           <li>
             <strong>Data quality.</strong> I established a testing standard that checks analytics results against
             independent SQL queries so a bug in the application can’t also produce the expected test result.
           </li>
           <li>
-            <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to
-            selected data while limiting what they can request.
+            <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to selected
+            data while limiting what they can request.
           </li>
         </ul>
       </div>
@@ -356,13 +356,35 @@ export const experience: TimelineItem[] = [
     url: 'https://ethicode.org/',
     title: 'Software Engineer',
     content: (
-      <p>
-        NextJS | HTML | CSS <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://foodprintcalculator.com/" rel="noopener noreferrer" target="_blank">FOOD·E</a> - Full-stack development with NextJS and MongoDB on a project to calculate the environmental impact of
-        your meals.
-        <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.ethicode.org" rel="noopener noreferrer" target="_blank">Ethicode website</a> - Development and maintenance.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <a
+              className="text-orange-700 hover:underline"
+              href="https://foodprintcalculator.com/"
+              rel="noopener noreferrer"
+              target="_blank">
+              FOOD·E
+            </a>
+            .
+          </strong>{' '}
+          I built features for a meal impact calculator using Next.js and MongoDB, including tools to edit and remove
+          ingredients.
+        </li>
+        <li>
+          <strong>
+            <a
+              className="text-orange-700 hover:underline"
+              href="https://www.ethicode.org"
+              rel="noopener noreferrer"
+              target="_blank">
+              Ethicode website
+            </a>
+            .
+          </strong>{' '}
+          I migrated the site from Vue to Next.js and maintained it after the move.
+        </li>
+      </ul>
     ),
   },
   {
@@ -371,12 +393,47 @@ export const experience: TimelineItem[] = [
     url: 'https://goodbeast.com/',
     title: 'Web Developer',
     content: (
-      <p>
-        VueJS | HTML | CSS <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.crankyuncle.com" rel="noopener noreferrer" target="_blank">Cranky Uncle mobile app</a> - Mobile development in VueJS, HTML, and CSS <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://rogueorigin.com/" rel="noopener noreferrer" target="_blank">Rogue Origin</a> - Developing and maintaining responsive front-end web pages and marketing emails <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.socialsolutions.biz/" rel="noopener noreferrer" target="_blank">Social Solutions</a> - Website development and maintenance.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <a
+              className="text-orange-700 hover:underline"
+              href="https://www.crankyuncle.com"
+              rel="noopener noreferrer"
+              target="_blank">
+              Cranky Uncle
+            </a>
+            .
+          </strong>{' '}
+          I built interactive quiz components for the mobile app using Vue, HTML, and CSS.
+        </li>
+        <li>
+          <strong>
+            <a
+              className="text-orange-700 hover:underline"
+              href="https://rogueorigin.com/"
+              rel="noopener noreferrer"
+              target="_blank">
+              Rogue Origin
+            </a>
+            .
+          </strong>{' '}
+          I developed responsive web pages and marketing emails.
+        </li>
+        <li>
+          <strong>
+            <a
+              className="text-orange-700 hover:underline"
+              href="https://www.socialsolutions.biz/"
+              rel="noopener noreferrer"
+              target="_blank">
+              Social Solutions
+            </a>
+            .
+          </strong>{' '}
+          I maintained the website and fixed bugs.
+        </li>
+      </ul>
     ),
   },
   {
@@ -385,12 +442,24 @@ export const experience: TimelineItem[] = [
     url: 'https://www.agencyq.com/',
     title: 'Freelance Web Developer',
     content: (
-      <p>
-        JavaScript | HTML | CSS | HubSpot CMS
-        <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.agencyq.com/" rel="noopener noreferrer" target="_blank">agencyQ.com</a> - Developing responsive JavaScript, HTML, and CSS modules in HubSpot CMS. <br />
-        Developed and implemented HTML email templates in Salesforce Pardot.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <a
+              className="text-orange-700 hover:underline"
+              href="https://www.agencyq.com/"
+              rel="noopener noreferrer"
+              target="_blank">
+              agencyQ.com
+            </a>
+            .
+          </strong>{' '}
+          I built responsive HubSpot CMS modules with JavaScript, HTML, and CSS.
+        </li>
+        <li>
+          <strong>Email campaigns.</strong> I created HTML email templates in Salesforce Pardot.
+        </li>
+      </ul>
     ),
   },
   {
@@ -399,13 +468,25 @@ export const experience: TimelineItem[] = [
     url: 'https://www.nobletechinc.com/',
     title: 'Database Developer',
     content: (
-      <p>
-        MS SQL Server
-        <br />
-        <a className="text-orange-400 hover:text-orange-300" href="https://www.workersrights.org/" rel="noopener noreferrer" target="_blank">Workers Rights Consortium</a> - Performing data management tasks using MS SQL, including database backups, data
-        loads, data validation, and report writing. Assisting with database design and modeling, stored procedure
-        writing, and interface support.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>
+            <a
+              className="text-orange-700 hover:underline"
+              href="https://www.workersrights.org/"
+              rel="noopener noreferrer"
+              target="_blank">
+              Workers Rights Consortium
+            </a>
+            .
+          </strong>{' '}
+          I managed SQL Server backups, loaded and validated data, and wrote reports.
+        </li>
+        <li>
+          <strong>Database development.</strong> I helped design data models, write stored procedures, and support
+          application interfaces.
+        </li>
+      </ul>
     ),
   },
   {
@@ -414,11 +495,19 @@ export const experience: TimelineItem[] = [
     url: '',
     title: 'Senior Software Engineer & Senior Web Developer',
     content: (
-      <p>
-        At the Council for Logistics Research, I mentored junior developers and automated purchasing, expense
-        reporting and time tracking. I later worked on federal workflow systems at STSI and survey and reporting
-        tools at the Association of American Medical Colleges.
-      </p>
+      <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+        <li>
+          <strong>Council for Logistics Research.</strong> I mentored junior developers and automated purchasing,
+          expense reporting, and time tracking.
+        </li>
+        <li>
+          <strong>STSI.</strong> I worked on a federal system for tracking background investigations.
+        </li>
+        <li>
+          <strong>Association of American Medical Colleges.</strong> I developed survey and reporting tools for medical
+          schools, faculty, and students.
+        </li>
+      </ul>
     ),
   },
 ];
