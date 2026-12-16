@@ -1,9 +1,13 @@
 const {SESv2Client, SendEmailCommand} = require('@aws-sdk/client-sesv2');
 const ses = new SESv2Client({maxAttempts: 1});
-const origins = ['https://portfolio.scottharvey.dev', 'https://scottharvey.dev'];
+const subjects = new Map([
+  ['https://portfolio.scottharvey.dev', 'Portfolio inquiry | scottharvey.dev'],
+  ['https://scottharvey.dev', 'Resume inquiry | scottharvey.dev'],
+]);
 
 exports.handler = async ({headers, body, isBase64Encoded}) => {
-  if (!origins.includes(headers.origin)) return {statusCode: 403};
+  const subject = subjects.get(headers.origin);
+  if (!subject) return {statusCode: 403};
   if (isBase64Encoded || !body || body.length > 4096 || !/^application\/json(;|$)/i.test(headers['content-type'])) {
     return {statusCode: 400};
   }
@@ -33,7 +37,7 @@ exports.handler = async ({headers, body, isBase64Encoded}) => {
         ReplyToAddresses: [email],
         Content: {
           Simple: {
-            Subject: {Data: 'Website inquiry'},
+            Subject: {Data: subject},
             Body: {Text: {Data: name + ' <' + email + '>\n\n' + message, Charset: 'UTF-8'}},
           },
         },
