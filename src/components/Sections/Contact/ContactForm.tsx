@@ -103,7 +103,7 @@ const ContactForm: FC = memo(() => {
         disabled={sending}
         maxLength={100}
         name="name"
-        placeholder="Name"
+        placeholder="What’s your name?"
         ref={nameInput}
         required
         type="text"
@@ -115,7 +115,7 @@ const ContactForm: FC = memo(() => {
         disabled={sending}
         maxLength={254}
         name="email"
-        placeholder="Email"
+        placeholder="Where can I reach you?"
         required
         type="email"
       />
@@ -125,7 +125,7 @@ const ContactForm: FC = memo(() => {
         disabled={sending}
         maxLength={250}
         name="message"
-        placeholder="Message"
+        placeholder="What’s on your mind?"
         required
         rows={6}
       />
@@ -140,7 +140,7 @@ const ContactForm: FC = memo(() => {
         className={buttonClasses}
         disabled={sending}
         type="submit">
-        {endpoint ? (sending ? 'Sending…' : 'Send Message') : 'Open email draft'}
+        {endpoint ? (sending ? 'Sending…' : 'Send it my way') : 'Open email draft'}
       </button>
       <p className="text-sm text-neutral-200" role="status">
         {status === 'error' && `I couldn’t confirm delivery. Please email ${recipient.text} directly.`}

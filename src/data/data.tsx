@@ -490,7 +490,8 @@ export const testimonial: TestimonialSection = {
  */
 export const contact: ContactSection = {
   headerText: 'Get in touch.',
-  description: 'Shoot me a line.',
+  description:
+    'Have a project in mind? Curious about AI-assisted development? Or just want to say hello? I’d love to hear from you.',
   items: [
     {
       type: ContactType.Email,
