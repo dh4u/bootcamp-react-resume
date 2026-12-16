@@ -3,6 +3,8 @@ Parameters:
   Sender:
     Type: String
     Default: contact@scottharvey.dev
+    AllowedValues:
+      - contact@scottharvey.dev
 Resources:
   Api:
     Type: AWS::Serverless::HttpApi
