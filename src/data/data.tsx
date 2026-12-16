@@ -100,7 +100,7 @@ export const aboutData: About = {
   myself just as interested in improving how software gets built as I am in building the software itself.
   Exploring the possibilities of AI has reinvigorated my enthusiasm for the craft.
   <br /><br />Outside of work, I enjoy cooking, playing guitar, and traveling with my partner. I’ve been
-  fortunate enough to visit about 30 countries across six continents.`,
+  fortunate enough to visit about 30 countries across six continents, most recently Greece!`,
   aboutItems: [
     {label: 'Location', text: 'Washington, DC', Icon: MapIcon, href: 'https://maps.app.goo.gl/AC666547e7RVKBNx9'},
     {label: 'Nationality', text: 'USA', Icon: FlagIcon, href: 'https://maps.app.goo.gl/dxWKyQukyviLakEb6'},
@@ -273,8 +273,8 @@ export const education: TimelineItem[] = [
     title: 'Full Stack Web Developer Certificate',
     content: (
       <p>
-        Full-stack development using the <strong>MERN</strong> stack — <strong>MongoDB, Express, Node.js,</strong> and{' '}
-        <strong>React</strong>. Covered HTML, CSS, Bootstrap 4, modern JavaScript (ES6+), and RESTful API development.
+        Full-stack development using the <strong>MERN</strong> stack (<strong>MongoDB, Express, React,</strong> and{' '}
+        <strong>Node.js</strong>). Covered HTML, CSS, Bootstrap 4, modern JavaScript (ES6+), and RESTful API development.
       </p>
     ),
   },
@@ -282,7 +282,7 @@ export const education: TimelineItem[] = [
     date: '2008',
     location: 'Adobe Inc.',
     url: '',
-    title: 'Adobe Certified Expert — ColdFusion',
+    title: 'Adobe Certified Expert in ColdFusion',
     content: (
       <p>
         Professional certification validating expert-level knowledge of Adobe ColdFusion for enterprise web application
@@ -324,10 +324,14 @@ export const experience: TimelineItem[] = [
     content: (
       <div className="space-y-4 text-left">
         <p>
-          I build and maintain web and mobile tools for inventory, fulfillment and delivery. I also develop AI
-          workflows to help modernize our applications while we continue delivering features.
+          I build web and mobile tools for cultivation, inventory, fulfillment, and delivery. I also develop AI
+          workflows that help us modernize our applications while we continue delivering new features.
         </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+          <li>
+            <strong>Cultivation planning and tracking.</strong> I’m building tools that help cultivation teams plan
+            growing cycles, track growth phases, manage canopy space, and evaluate harvest yields across cultivars.
+          </li>
           <li>
             <strong>Vue 3 migrations.</strong> I led an incremental Vue 2 to Vue 3 modernization, migrating eight
             feature modules and their shared foundation library. I developed a reusable, nine-phase Claude Code
