@@ -108,15 +108,7 @@ export interface PaidProject {
   technology: string;
 }
 
-export interface FeaturedProject {
-  title: string;
-  category: string;
-  description: string;
-  technology: string;
-}
-
 export interface TypedPortfolioItem {
-  featuredProjects: FeaturedProject[];
   bootcampProjects: Project[];
   paidProjects: PaidProject[];
 }

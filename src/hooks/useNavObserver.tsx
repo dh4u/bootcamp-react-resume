@@ -10,7 +10,7 @@ export const useNavObserver = (selectors: string, handler: (section: SectionId |
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
       const active = atBottom
         ? sections[0]
-        : sections.find(section => section.getBoundingClientRect().top <= window.innerHeight * 0.5);
+        : sections.find(section => section.getBoundingClientRect().top <= Math.min(180, window.innerHeight * 0.5));
       handler(active ? (active.id as SectionId) : null);
     };
 

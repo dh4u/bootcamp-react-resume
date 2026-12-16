@@ -1,9 +1,9 @@
-import {ArrowTopRightOnSquareIcon} from '@heroicons/react/24/outline';
+import {ArrowTopRightOnSquareIcon, ChevronDownIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import Image from 'next/image';
-import {FC, memo, useRef, useState} from 'react';
+import {FC, memo, ReactNode, useRef, useState} from 'react';
 
-import {SectionId, typedPortfolioItems} from '../../data/data';
+import {caseStudies, SectionId, typedPortfolioItems} from '../../data/data';
 import {PaidProject, Project} from '../../data/dataDef';
 import useDetectOutsideClick from '../../hooks/useDetectOutsideClick';
 import GithubIcon from '../Icon/GithubIcon';
@@ -12,47 +12,52 @@ import Section from '../Layout/Section';
 // ─── Main component ──────────────────────────────────────────────────────────
 
 const TypedPortfolio: FC = memo(() => {
-  const {featuredProjects, paidProjects, bootcampProjects} = typedPortfolioItems;
-
   return (
     <Section className="bg-neutral-900" sectionId={SectionId.Portfolio}>
-      <div className="flex flex-col gap-y-12">
-        <div>
-          <h2 className="mb-8 text-center text-3xl font-bold text-white">Selected engineering projects</h2>
-          <div className="grid gap-5 md:grid-cols-2">
-            {featuredProjects.map(project => (
-              <article className="flex flex-col rounded-lg bg-neutral-800 p-6" key={project.title}>
-                <p className="text-xs font-semibold uppercase tracking-widest text-orange-300">{project.category}</p>
-                <h3 className="mt-2 text-xl font-bold text-white">{project.title}</h3>
-                <p className="mb-5 mt-3 flex-1 leading-relaxed text-neutral-200">{project.description}</p>
-                <p className="border-t border-neutral-600 pt-3 text-sm text-neutral-300">{project.technology}</p>
-              </article>
-            ))}
-          </div>
+      <div>
+        <h2 className="mb-8 text-center text-3xl font-bold text-white">Engineering case studies</h2>
+        <div className="space-y-4">
+          {caseStudies.map(study => (
+            <details className="group/study rounded-lg bg-neutral-800 text-neutral-200" key={study.title}>
+              <summary className="flex cursor-pointer items-center gap-4 rounded-lg p-5 focus-visible:ring-2 focus-visible:ring-orange-400 sm:p-6 [&::-webkit-details-marker]:hidden">
+                <span className="flex-1">
+                  <span className="block text-xs font-semibold uppercase tracking-widest text-orange-300">
+                    {study.category}
+                  </span>
+                  <span className="mt-2 block text-xl font-bold text-white">{study.title}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-neutral-300">{study.summary}</span>
+                </span>
+                <ChevronDownIcon
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 text-orange-300 group-open/study:rotate-180"
+                />
+              </summary>
+              <div className="mx-5 space-y-5 border-t border-neutral-600 py-6 sm:mx-6">
+                {(
+                  [
+                    ['The challenge', study.challenge],
+                    ...(study.detail ? [[study.detail.label, study.detail.text]] : []),
+                    ['My approach', study.approach],
+                    ['The result', study.result],
+                    ['What I learned', study.lesson],
+                  ] as [string, ReactNode][]
+                ).map(([label, text]) => (
+                  <div className="grid gap-2 md:grid-cols-[10rem_1fr]" key={label}>
+                    <h3 className="font-semibold text-white">{label}</h3>
+                    <p className="max-w-prose leading-relaxed">{text}</p>
+                  </div>
+                ))}
+                {study.gallery && (
+                  <div className="space-y-4 border-t border-neutral-600 pt-5">
+                    <h3 className="font-semibold text-white">Application screenshots</h3>
+                    <ProjectGallery projects={typedPortfolioItems[study.gallery]} />
+                  </div>
+                )}
+                <p className="border-t border-neutral-600 pt-3 text-sm text-neutral-300">{study.technology}</p>
+              </div>
+            </details>
+          ))}
         </div>
-
-        {/* ── CLR / Paid Work ───────────────────────────────────────────── */}
-        {paidProjects.length > 0 && (
-          <div className="flex flex-col gap-y-6">
-            <div className="self-center text-center">
-              <h2 className="text-xl font-bold text-white">The Eye — Council for Logistics Research</h2>
-              <p className="mt-2 max-w-2xl text-sm text-neutral-400">
-                Over 11 years, built and maintained an enterprise intranet from the ground up serving CLR and US Air
-                Force clients. Stack: ColdFusion, JavaScript, HTML, CSS, MS SQL Server.
-              </p>
-            </div>
-            <ProjectGallery projects={paidProjects} />
-          </div>
-        )}
-        <details className="border-t border-neutral-700 pt-6">
-          <summary className="cursor-pointer text-center text-xl font-bold text-white hover:text-orange-300">
-            Bootcamp projects — HyperionDev, 2020
-          </summary>
-          <p className="mb-6 mt-2 text-center text-sm text-neutral-400">
-            I built these {bootcampProjects.length} projects while studying full-stack web development.
-          </p>
-          <ProjectGallery projects={bootcampProjects} />
-        </details>
       </div>
     </Section>
   );

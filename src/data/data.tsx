@@ -60,7 +60,9 @@ export const SectionId = {
   Contact: 'contact',
   Portfolio: 'portfolio',
   Resume: 'resume',
+  Experience: 'experience',
   Skills: 'skills',
+  Education: 'education',
   Stats: 'stats',
   Testimonials: 'testimonials',
 } as const;
@@ -80,22 +82,22 @@ export const heroData: Hero = {
         AI-Native Development · Developer Productivity · Systems Modernization · Automation
       </p>
       <p className="max-w-2xl text-base text-white sm:text-lg">
-        I’ve spent over 20 years building software that automates everyday work. Now I also build tools that help
-        engineering teams use AI to modernize applications and ship changes with confidence.
+        I’ve spent over 20 years building software that automates everyday work.{' '}
+        <span className="md:block">Now I’m helping engineering teams automate how that software gets built.</span>
       </p>
     </>
   ),
   actions: [
     {
-      href: '/assets/resume.pdf',
-      text: 'Resume',
+      href: `#${SectionId.Portfolio}`,
+      text: 'Case Studies',
       primary: true,
-      Icon: ArrowDownTrayIcon,
     },
     {
-      href: `#${SectionId.Portfolio}`,
-      text: 'Portfolio',
+      href: '/assets/resume.pdf',
+      text: 'Resume',
       primary: false,
+      Icon: ArrowDownTrayIcon,
     },
   ],
 };
@@ -112,7 +114,7 @@ export const aboutData: About = {
   myself just as interested in improving how software gets built as I am in building the software itself.
   Exploring the possibilities of AI has reinvigorated my enthusiasm for the craft.
   <br /><br />Outside of work, I enjoy cooking, playing guitar, and traveling with my partner. I’ve been
-  fortunate enough to visit about 30 countries across six continents.`,
+  fortunate enough to visit about 30 countries across six continents, most recently Greece!`,
   aboutItems: [
     {label: 'Location', text: 'Washington, DC', Icon: MapIcon, href: 'https://maps.app.goo.gl/AC666547e7RVKBNx9'},
     {label: 'Nationality', text: 'USA', Icon: FlagIcon, href: 'https://maps.app.goo.gl/dxWKyQukyviLakEb6'},
@@ -163,7 +165,7 @@ export const portfolioItems: PortfolioItem[] = [
   {
     // TODO: replace porfolioImage1 with wireframe screenshot once created
     // Wireframe instructions: see handoff document
-    title: 'Cannabis Industry — Mobile Fulfillment App',
+    title: 'Mobile Fulfillment App for the Cannabis Industry',
     description:
       'React Native mobile application for an internal cannabis industry operations team. ' +
       'Supports inventory management, delivery logistics, and pack-and-pull fulfillment ' +
@@ -175,19 +177,19 @@ export const portfolioItems: PortfolioItem[] = [
   {
     title: 'scottharvey.dev',
     description:
-      'This portfolio site — built with Next.js, TypeScript, and Tailwind CSS. ' +
+      'I built this portfolio site with Next.js, TypeScript, and Tailwind CSS. ' +
       'Forked from the react-resume-template and fully customized with original ' +
       'content, structure, and styling. Deployed on AWS Amplify.',
     url: 'https://scottharvey.dev',
     image: portfolioSiteImage,
   },
   {
-    title: 'CLR Intranet — Case Study',
+    title: 'CLR Intranet Case Study',
     description:
       'Over 11 years at the Council for Logistics Research, built and maintained an ' +
       'enterprise intranet from the ground up serving CLR and US Air Force clients. ' +
       'Automated timekeeping, purchase requisitions, expense reporting, performance ' +
-      'reviews, and training requests — dramatically reducing manual workload ' +
+      'reviews, and training requests, reducing manual workload ' +
       'organization-wide. Stack: ColdFusion, JavaScript, HTML, CSS, MS SQL Server.',
     url: 'https://portfolio.scottharvey.dev',
     image: portfolioCLRImage,
@@ -195,54 +197,125 @@ export const portfolioItems: PortfolioItem[] = [
 ];
 
 /**
- * Typed Portfolio section — drives portfolio.scottharvey.dev
+ * Typed Portfolio section for portfolio.scottharvey.dev
  */
 
+export const caseStudies = [
+  {
+    category: 'Systems modernization',
+    title: 'Turning a Vue migration into a reusable workflow',
+    summary: 'How I used the largest module in a legacy application to work out a migration process for the rest.',
+    challenge:
+      'We needed to move from Vue 2 to Vue 3 while continuing to ship features. A module could compile successfully and still behave differently for someone using it. I needed a way to catch those differences before moving on.',
+    approach:
+      'I started with the largest module and recorded how it behaved. I turned the migration steps into a nine-phase Claude Code skill, pairing build checks with visual comparisons and testing which screens people could reach in different roles.',
+    detail: {
+      label: 'Shared foundation',
+      text: 'The migration exposed how often we were building the same features. I developed a reusable data grid that standardized filtering, exports and saved layouts. I also centralized the checks that determine which pages users can open and which menu items they see.',
+    },
+    result:
+      'I migrated eight feature modules and their shared library. Seven of the eight modules use the same grid, so I can fix a filtering issue in one place. I packaged the migration skill as an internal plugin for the team.',
+    lesson:
+      'Each migration taught me something I could build back into the Claude Code skill. When I found a problem, I added its symptoms, root cause and fix to the skill, along with a check for the same issue in future migrations.',
+    technology: 'Claude Code · Vue 3 · Vite · Pinia',
+  },
+  {
+    category: 'Developer productivity',
+    title: 'From a daily prompt to two Claude Code commands',
+    summary: (
+      <>
+        “Summarize what I did yesterday and move Jira tickets accordingly.”{' '}
+        <span className="inline-block whitespace-nowrap text-orange-300">
+          → <code>/standup [day]</code>
+        </span>
+      </>
+    ),
+    challenge:
+      'I used to piece together my standup notes from commits, pull requests, Jira tickets, and a running list I kept in a text editor. Repeating that routine across several projects every morning made it a natural candidate for automation.',
+    approach:
+      'My original prompt relied on open pull requests, and one recap missed four merges to the production branch. I revised the workflow to gather my commits and pull requests for the day, check which branches contained each change, and match the work to Jira tickets. I later packaged that workflow as a Claude Code command, /standup [day].',
+    result:
+      'The command updates Jira and prepares my standup notes, leading with what shipped and crediting reviewers. Each ticket move cites a commit or pull request. On Fridays, I run /standup-fri [day] to do the same work and sweep all my in-progress tickets for anything the daily checks missed.',
+    lesson:
+      'A daily check can miss a ticket that hasn’t had any recent activity. Starting the Friday sweep from the Jira board gives me a second way to catch work that’s fallen through the cracks.',
+    technology: 'Claude Code · GitHub · Jira',
+  },
+  {
+    category: 'AI engineering',
+    title: 'Making AI-generated reports more consistent',
+    summary: 'I moved the calculations into tested tools and gave the language model the job of explaining the results.',
+    challenge:
+      'Running the same report twice could produce different charts. Sometimes a section disappeared or the model supplied a plausible figure I couldn’t trace to the data. Readers had no easy way to tell which numbers they could trust.',
+    detail: {
+      label: 'Report delivery',
+      text: 'I first worked on how reports reached the browser. I led the change to stream each section as it became available, so people could start reading while the rest of the report was still being generated.',
+    },
+    approach:
+      'I later redesigned the reporting system so the model chooses from a set of tools for each report. Those tools query the data, calculate the figures and specify how to display them. I defined the required sections and wrote a testing standard that checks key totals against independent SQL queries.',
+    result:
+      'With the same inputs and underlying data, the tools return consistent figures and chart formats. I ran both versions against production data and confirmed that the numbers matched exactly in the sections I checked. I rolled out the changes one section at a time, keeping the previous version available for rollback.',
+    lesson:
+      'The wording can still vary, and the model can still misinterpret a trend. Separating calculation from commentary lets me test the numbers independently and review whether the explanation makes sense.',
+    technology: 'AI tool calling · SQL · Server-sent events · Feature flags',
+  },
+  {
+    category: 'AI integration',
+    title: 'Connecting Claude to a third-party API',
+    summary: 'A request for a chatbot led me to build a small set of read-only tools inside an interface people already knew.',
+    challenge:
+      'A colleague wanted to ask questions about operational data in plain English. We already had access to the data through an API. Did we need to build and maintain a separate chat application, too?',
+    approach:
+      'I built a Model Context Protocol (MCP) server that connects Claude to the existing GraphQL API. I started with the questions we wanted to answer and exposed only the queries they required. The tools can read records but can’t change them.',
+    result:
+      'I use the server to ask questions directly in Claude. I checked the inputs against the API schema and tested the tools manually with my own queries. The same server works with both the desktop app and the command line.',
+    lesson:
+      'Choosing which questions to support was the most important design decision. A narrow set of tools makes access easier to review, and each new kind of question gives me a reason to revisit what the assistant needs to see.',
+    technology: 'Model Context Protocol · GraphQL · Claude',
+  },
+  {
+    category: 'Business process automation',
+    title: 'Building The Eye from the ground up',
+    summary:
+      'Over 11 years at the Council for Logistics Research, I developed an enterprise application that centralized business data, automated administrative workflows, and supported government contracting compliance.',
+    challenge: (
+      <>
+        When I joined CLR, we each had to fill out a paper timesheet every day and leave it on our desk for
+        potential spot audits by the Defense Contract Audit Agency (DCAA).
+        <span className="mt-3 block">
+          Each department also maintained its own collection of spreadsheets. Each spreadsheet served a purpose,
+          but keeping information consistent across the organization was a challenge.
+        </span>
+      </>
+    ),
+    approach:
+      'I worked directly with employees, supervisors, and administrative staff to understand their processes and identify opportunities for automation. I built The Eye around a central database so departments could share information while retaining their own workflows and access controls. As the application grew, I established coding standards and mentored junior developers on our team.',
+    result: (
+      <>
+        A DCAA auditor signed off on the electronic timekeeping system I built to replace our daily paper timesheets.
+        <span className="mt-3 block">
+          The Eye grew to support expense reporting, purchase orders and requisitions, employee performance reviews,
+          training requests, document management, internal communications, and organizational reporting.
+        </span>
+      </>
+    ),
+    lesson: (
+      <>
+        Throughout my career, I’ve encountered what I like to call a <em>fiefdom of spreadsheets</em>. Every department
+        has its own collection of spreadsheets, each with its own version of the truth. Individually, they often
+        serve their purpose quite well. Collectively, they can make it remarkably difficult to get a consistent
+        picture of the organization.
+        <span className="mt-3 block">
+          Some of my most rewarding projects have involved bringing those processes together, establishing a shared
+          source of information, and giving people time back to focus on their actual jobs.
+        </span>
+      </>
+    ),
+    gallery: 'paidProjects' as const,
+    technology: 'ColdFusion · JavaScript · HTML · CSS · SQL Server',
+  },
+];
+
 export const typedPortfolioItems: TypedPortfolioItem = {
-  featuredProjects: [
-    {
-      category: 'Systems modernization',
-      title: 'A reusable Vue 3 migration skill',
-      description:
-        'I piloted the Vue 3 migration on our largest module and turned the process into a nine-phase Claude Code skill. As I found issues, I documented the symptoms, causes and fixes. I used those lessons to check for the same problems in later migrations. Eight modules and the shared library have now migrated to Vue 3.',
-      technology: 'Claude Code · Vue 3 · Vite · Pinia',
-    },
-    {
-      category: 'Developer productivity',
-      title: 'Automating daily release checks',
-      description:
-        'A merged pull request didn’t always mean a change had shipped. I built a daily workflow that compares tickets with release branches so I can check the evidence behind each status update.',
-      technology: 'Claude Code · GitHub · Jira',
-    },
-    {
-      category: 'AI integration',
-      title: 'Giving AI tools read-only access',
-      description:
-        'I wanted an AI assistant to answer questions about third-party data without granting broad access. I designed an MCP server that limits requests to a small set of approved, read-only operations.',
-      technology: 'Model Context Protocol (MCP) · APIs',
-    },
-    {
-      category: 'Applied AI',
-      title: 'Summaries for long reports',
-      description:
-        'I designed the API and built the interface for generating summaries of operational reports. Users can request a summary and keep working while the application prepares it in the background.',
-      technology: 'Amazon Bedrock · Vue 3 · TypeScript · .NET',
-    },
-    {
-      category: 'Shared components',
-      title: 'One data grid across applications',
-      description:
-        'Reporting and operations screens needed the same filters and exports. I built a shared grid that remembers user settings and handles small exports in the browser while sending larger jobs to the server.',
-      technology: 'Vue 3 · DevExtreme · .NET · Amazon S3',
-    },
-    {
-      category: 'Application architecture',
-      title: 'Consistent sign-in across apps',
-      description:
-        'Independently deployed apps handled sign-in differently. I moved session handling into shared utilities so users could move between apps and developers could maintain one implementation.',
-      technology: 'Vue 3 · TypeScript · C# · .NET',
-    },
-  ],
   bootcampProjects: [
     {
       title: 'To-do List v2 (with Login)',
@@ -436,7 +509,7 @@ export const typedPortfolioItems: TypedPortfolioItem = {
       image: clrDashboard,
       demo: '',
       GitHub: '',
-      description: 'The home page for The Eye — announcements, weather, timesheets at a glance, and quick links.',
+      description: 'The Eye’s home page shows announcements, weather, timesheets, and quick links.',
       features: [],
       technology: 'ColdFusion, JavaScript, HTML, CSS, MS SQL Server',
     },
@@ -463,7 +536,7 @@ export const typedPortfolioItems: TypedPortfolioItem = {
       image: clrCMSHr,
       demo: '',
       GitHub: '',
-      description: 'HR document library and policies CMS — upload, categorize, and publish documents to staff.',
+      description: 'HR staff can upload, organize, and publish policies and documents for employees.',
       features: [],
       technology: 'ColdFusion, JavaScript, HTML, CSS, MS SQL Server',
     },
@@ -472,7 +545,7 @@ export const typedPortfolioItems: TypedPortfolioItem = {
       image: clrCMSSupervisor,
       demo: '',
       GitHub: '',
-      description: 'Restricted resource hub for supervisors — performance review templates, HR forms, and guides.',
+      description: 'Supervisors have access to performance review templates, HR forms, and guides.',
       features: [],
       technology: 'ColdFusion, JavaScript, HTML, CSS, MS SQL Server',
     },
@@ -535,8 +608,8 @@ export const education: TimelineItem[] = [
     title: 'Full Stack Web Developer Certificate',
     content: (
       <p>
-        Full-stack development using the <strong>MERN</strong> stack — <strong>MongoDB, Express, Node.js,</strong> and{' '}
-        <strong>React</strong>. Covered HTML, CSS, Bootstrap 4, modern JavaScript (ES6+), and RESTful API development.
+        Full-stack development using the <strong>MERN</strong> stack (<strong>MongoDB, Express, React,</strong> and{' '}
+        <strong>Node.js</strong>). Covered HTML, CSS, Bootstrap 4, modern JavaScript (ES6+), and RESTful API development.
       </p>
     ),
   },
@@ -544,7 +617,7 @@ export const education: TimelineItem[] = [
     date: '2008',
     location: 'Adobe Inc.',
     url: '',
-    title: 'Adobe Certified Expert — ColdFusion',
+    title: 'Adobe Certified Expert in ColdFusion',
     content: (
       <p>
         Professional certification validating expert-level knowledge of Adobe ColdFusion for enterprise web application
@@ -586,10 +659,14 @@ export const experience: TimelineItem[] = [
     content: (
       <div className="space-y-4 text-left">
         <p>
-          I build and maintain web and mobile tools for inventory, fulfillment and delivery. I also develop AI
-          workflows to help modernize our applications while we continue delivering features.
+          I build web and mobile tools for cultivation, inventory, fulfillment, and delivery. I also develop AI
+          workflows that help us modernize our applications while we continue delivering new features.
         </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
+          <li>
+            <strong>Cultivation planning and tracking.</strong> I’m building tools that help cultivation teams plan
+            growing cycles, track growth phases, manage canopy space, and evaluate harvest yields across cultivars.
+          </li>
           <li>
             <strong>Vue 3 migrations.</strong> I led an incremental Vue 2 to Vue 3 modernization, migrating eight
             feature modules and their shared foundation library. I developed a reusable, nine-phase Claude Code

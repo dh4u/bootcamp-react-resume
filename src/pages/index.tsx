@@ -21,8 +21,8 @@ const Home: FC = memo(() => {
       <Header />
       <Hero />
       <About />
-      <Resume />
       <TypedPortfolio />
+      <Resume />
       {/* <Testimonials /> */}
       <Contact />
       <Footer />
