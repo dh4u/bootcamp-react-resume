@@ -16,6 +16,7 @@ Resources:
         AllowOrigins:
           - https://portfolio.scottharvey.dev
           - https://scottharvey.dev
+          - https://www.scottharvey.dev
         AllowHeaders: [content-type]
         AllowMethods: [POST]
   Contact:
