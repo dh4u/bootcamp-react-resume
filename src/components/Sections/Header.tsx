@@ -12,15 +12,11 @@ export const headerID = 'headerNav';
 const Header: FC = memo(() => {
   const [currentSection, setCurrentSection] = useState<SectionId | null>(null);
   const navSections = useMemo(
-    () => [SectionId.About, SectionId.Resume, /* SectionId.Portfolio, */ /* SectionId.Testimonials, */ SectionId.Contact],
+    () => [SectionId.About, SectionId.Experience, SectionId.Skills, SectionId.Education, SectionId.Contact],
     [],
   );
 
-  const intersectionHandler = useCallback((section: SectionId | null) => {
-    section && setCurrentSection(section);
-  }, []);
-
-  useNavObserver(navSections.map(section => `#${section}`).join(','), intersectionHandler);
+  useNavObserver(navSections.map(section => `#${section}`).join(','), setCurrentSection);
 
   return (
     <>
@@ -38,7 +34,7 @@ const DesktopNav: FC<{navSections: SectionId[]; currentSection: SectionId | null
     const inactiveClass = classNames(baseClass, 'text-neutral-100');
     return (
       <header className="fixed top-0 z-50 hidden w-full bg-neutral-900/50 p-4 backdrop-blur sm:block" id={headerID}>
-        <nav className="flex justify-center gap-x-8">
+        <nav className="flex justify-center gap-x-5 md:gap-x-8">
           {navSections.map(section => (
             <NavItem
               activeClass={activeClass}
@@ -126,6 +122,7 @@ const NavItem: FC<{
 }> = memo(({section, current, inactiveClass, activeClass, onClick}) => {
   return (
     <Link
+      aria-current={current ? 'location' : undefined}
       className={classNames(current ? activeClass : inactiveClass)}
       href={`/#${section}`}
       key={section}

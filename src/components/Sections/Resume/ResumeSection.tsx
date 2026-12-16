@@ -1,8 +1,10 @@
 import {FC, memo, PropsWithChildren} from 'react';
 
-const ResumeSection: FC<PropsWithChildren<{title: string}>> = memo(({title, children}) => {
+const ResumeSection: FC<PropsWithChildren<{id: string; title: string}>> = memo(({id, title, children}) => {
   return (
-    <div className="grid grid-cols-1 gap-y-4 py-8 first:pt-0 last:pb-0 sm:grid-cols-4">
+    <section
+      className="grid scroll-mt-16 grid-cols-1 gap-y-4 py-8 first:pt-0 first:scroll-mt-24 last:pb-0 sm:grid-cols-4"
+      id={id}>
       <div className="col-span-1 flex justify-start">
         <div className="relative h-max sm:mr-4">
           <h2 className="text-xl font-bold uppercase text-neutral-800 sm:text-base md:text-lg lg:text-xl">{title}</h2>
@@ -10,7 +12,7 @@ const ResumeSection: FC<PropsWithChildren<{title: string}>> = memo(({title, chil
         </div>
       </div>
       <div className="col-span-1 flex flex-col sm:col-span-3">{children}</div>
-    </div>
+    </section>
   );
 });
 
