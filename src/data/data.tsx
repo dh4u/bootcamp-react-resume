@@ -291,7 +291,7 @@ export const caseStudies = [
       </>
     ),
     approach:
-      'I worked directly with employees, supervisors, and administrative staff to understand their processes and identify opportunities for automation. I built The Eye around a central database so departments could share information while retaining their own workflows and access controls. As the application grew, I established coding standards and mentored junior developers on our team.',
+      'I worked directly with employees, supervisors, and administrative staff to understand their processes and identify opportunities for automation. I built The Eye around a central database so departments could share information while retaining their own workflows and access controls. As the application grew, I managed and mentored junior developers and established coding standards for the team.',
     result: (
       <>
         A DCAA auditor signed off on the electronic timekeeping system I built to replace our daily paper timesheets.
@@ -831,8 +831,8 @@ export const experience: TimelineItem[] = [
           replaced daily paper timesheets and received sign-off from a Defense Contract Audit Agency auditor.
         </li>
         <li>
-          <strong>Technical leadership.</strong> As the intranet grew, I established coding standards and mentored
-          junior developers.
+          <strong>Technical leadership.</strong> I managed and mentored junior developers and established coding
+          standards for the team.
         </li>
       </ul>
     ),
