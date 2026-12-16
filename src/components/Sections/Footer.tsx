@@ -20,16 +20,25 @@ const Footer: FC = memo(() => (
         <Socials />
       </div>
 
-      <div className="space-y-1 text-center text-sm text-neutral-400">
-        <p>© {currentYear} Scott Harvey</p>
-        <p>
-          Metro photo by{' '}
-          <a
-            className="underline underline-offset-4 hover:text-white"
-            href="https://pixabay.com/photos/train-metro-transit-lines-dc-7694919/">
-            Sam Jotham Sutharson
-          </a>{' '}
-          via Pixabay
+      <div className="space-y-2 text-center text-sm text-neutral-400">
+        <p>© {currentYear} Scott Harvey · Photography via Pixabay</p>
+        <p className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+          <span>
+            Metro by{' '}
+            <a
+              className="underline underline-offset-4 hover:text-white"
+              href="https://pixabay.com/photos/train-metro-transit-lines-dc-7694919/">
+              Sam Jotham Sutharson
+            </a>
+          </span>
+          <span>
+            Everest by{' '}
+            <a
+              className="underline underline-offset-4 hover:text-white"
+              href="https://pixabay.com/photos/mountain-panorama-snow-landscape-3297562/">
+              Peter Anta
+            </a>
+          </span>
         </p>
       </div>
     </div>
