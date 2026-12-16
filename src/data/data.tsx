@@ -370,7 +370,7 @@ export const experience: TimelineItem[] = [
   },
   {
     date: '2020 - 2021',
-    location: 'Goodbeast (Autonomy Coop)',
+    location: 'Autonomy Coop (now Goodbeast)',
     url: 'https://goodbeast.com/',
     title: 'Web Developer',
     content: (
@@ -447,7 +447,10 @@ export const experience: TimelineItem[] = [
           expense reporting, and time tracking.
         </li>
         <li>
-          <strong>STSI.</strong> I worked on a federal system for tracking background investigations.
+          <strong>
+            <ProjectLink href="https://pluribusdigital.com/" name="STSI (now Pluribus Digital)" />
+          </strong>{' '}
+          I worked on a federal system for tracking background investigations.
         </li>
         <li>
           <strong>Association of American Medical Colleges.</strong> I developed survey and reporting tools for medical
