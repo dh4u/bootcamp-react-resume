@@ -658,8 +658,11 @@ export const experience: TimelineItem[] = [
     content: (
       <div className="space-y-4 text-left">
         <p>
-          I build web and mobile applications that support cultivation, inventory, fulfillment, and delivery across a
-          multi-state cannabis operation. My work spans TypeScript, Vue, React Native, C#/.NET, and PostgreSQL.
+          When people ask me what I do for a living, I like to tell them I sell weed. The reactions never get old.
+        </p>
+        <p>
+          In reality, I build the web and mobile applications that support cultivation, inventory, fulfillment, and
+          delivery across a multi-state cannabis operation, using TypeScript, Vue, React Native, C#/.NET, and PostgreSQL.
         </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
           <li>
