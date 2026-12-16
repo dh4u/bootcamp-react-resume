@@ -15,7 +15,7 @@ const Resume: FC = memo(() => {
           ))}
         </ResumeSection>
         <ResumeSection title="Skills">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {skills.map(({name, description}) => (
               <div className="border-l-2 border-orange-400 pl-4" key={name}>
                 <h3 className="font-bold">{name}</h3>
