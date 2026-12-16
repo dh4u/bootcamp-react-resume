@@ -64,15 +64,9 @@ export interface Stat {
  * Skills section
  */
 
-export interface Skill {
-  name: string;
-  level: number;
-  max?: number;
-}
-
 export interface SkillGroup {
   name: string;
-  skills: Skill[];
+  description: string;
 }
 
 /**
@@ -114,20 +108,7 @@ export interface PaidProject {
   technology: string;
 }
 
-export interface CannabisProject {
-  title: string;
-  overlayText: string;
-  image: StaticImageData | string;
-  demo: string;
-  GitHub: string;
-  description: string;
-  features: Feature[];
-  technology: string;
-  confidential: boolean;
-}
-
 export interface TypedPortfolioItem {
-  cannabisProjects: CannabisProject[];
   bootcampProjects: Project[];
   paidProjects: PaidProject[];
 }
@@ -140,8 +121,7 @@ export interface TimelineItem {
   location: string;
   url: string;
   title: string;
-  content: JSX.Element;
-  //content: string;
+  content?: JSX.Element;
 }
 
 /**

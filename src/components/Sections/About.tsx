@@ -11,9 +11,9 @@ const About: FC = memo(() => {
     <Section className="bg-neutral-800" sectionId={SectionId.About}>
       <div
         className={classNames('grid grid-cols-1 gap-y-4', {
-          'md:grid-cols-12': !!profileImage0Src || !!profileImage1Src,
+          'sm:grid-cols-12': !!profileImage0Src || !!profileImage1Src,
         })}>
-        <div className={classNames('col-span-3 md:col-span-3 flex flex-col gap-y-6')}>
+        <div className="flex justify-center gap-6 sm:col-span-3 sm:flex-col sm:justify-start">
           {!!profileImage0Src && (
             <div className="flex justify-center">
               <div className="relative h-24 w-24 overflow-hidden rounded-xl md:h-32 md:w-32">
@@ -29,7 +29,7 @@ const About: FC = memo(() => {
             </div>
           )}
         </div>
-        <div className={classNames('col-span-9 md:col-span-9 flex flex-col gap-y-6')}>
+        <div className="flex flex-col gap-y-6 sm:col-span-9">
           <div className="flex flex-col gap-y-2">
             <h2 className="text-2xl font-bold text-white">About me</h2>
             <div
