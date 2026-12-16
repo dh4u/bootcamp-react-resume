@@ -6,8 +6,23 @@ import {ContactType} from '../../../data/dataDef';
 
 const endpoint = process.env.NEXT_PUBLIC_CONTACT_URL;
 
+const validate = (form: HTMLFormElement) => {
+  const fields = new FormData(form);
+  const email = form.elements.namedItem('email') as HTMLInputElement;
+  const errors: Partial<Record<'name' | 'email' | 'message', string>> = {};
+  if (!String(fields.get('name')).trim()) errors.name = 'What should I call you? A first name is plenty.';
+  if (!email.value.trim()) {
+    errors.email = 'I’d love to reply. What’s your email address?';
+  } else if (email.validity.typeMismatch || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email.value)) {
+    errors.email = 'Could you double-check your email? It should look like alex@example.com.';
+  }
+  if (!String(fields.get('message')).trim()) errors.message = 'Tell me a little about your project or opportunity.';
+  return errors;
+};
+
 const ContactForm: FC = memo(() => {
   const [status, setStatus] = useState<'idle' | 'draft' | 'sending' | 'sent' | 'error'>('idle');
+  const [errors, setErrors] = useState<ReturnType<typeof validate>>({});
   const [firstName, setFirstName] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const nameInput = useRef<HTMLInputElement>(null);
@@ -30,6 +45,14 @@ const ContactForm: FC = memo(() => {
     const form = event.currentTarget;
     const fields = new FormData(form);
     if (sending) return;
+    const problems = validate(form);
+    setErrors(problems);
+    const first = Object.keys(problems)[0];
+    if (first) {
+      const field = form.elements.namedItem(first);
+      if (field instanceof HTMLElement) field.focus();
+      return;
+    }
     if (endpoint) {
       setStatus('sending');
       const controller = new AbortController();
@@ -95,40 +118,71 @@ const ContactForm: FC = memo(() => {
     <form
       className="grid min-h-[320px] grid-cols-1 gap-y-4"
       method="POST"
-      onChange={() => setStatus('idle')}
+      noValidate
+      onChange={event => {
+        setStatus('idle');
+        if (Object.keys(errors).length) setErrors(validate(event.currentTarget));
+      }}
       onSubmit={handleSubmit}>
-      <input
-        aria-label="Name"
-        className={inputClasses}
-        disabled={sending}
-        maxLength={100}
-        name="name"
-        placeholder="What’s your name?"
-        ref={nameInput}
-        required
-        type="text"
-      />
-      <input
-        aria-label="Email"
-        autoComplete="email"
-        className={inputClasses}
-        disabled={sending}
-        maxLength={254}
-        name="email"
-        placeholder="Where can I reach you?"
-        required
-        type="email"
-      />
-      <textarea
-        aria-label="Message"
-        className={inputClasses}
-        disabled={sending}
-        maxLength={250}
-        name="message"
-        placeholder="What are you working on?"
-        required
-        rows={6}
-      />
+      <div className="flex flex-col gap-1">
+        <input
+          aria-describedby={errors.name ? 'contact-name-error' : undefined}
+          aria-invalid={!!errors.name}
+          aria-label="Name"
+          className={inputClasses}
+          disabled={sending}
+          maxLength={100}
+          name="name"
+          placeholder="What’s your name?"
+          ref={nameInput}
+          required
+          type="text"
+        />
+        {errors.name && (
+          <p className="text-sm text-orange-300" id="contact-name-error">
+            {errors.name}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <input
+          aria-describedby={errors.email ? 'contact-email-error' : undefined}
+          aria-invalid={!!errors.email}
+          aria-label="Email"
+          autoComplete="email"
+          className={inputClasses}
+          disabled={sending}
+          maxLength={254}
+          name="email"
+          placeholder="Where can I reach you?"
+          required
+          type="email"
+        />
+        {errors.email && (
+          <p className="text-sm text-orange-300" id="contact-email-error">
+            {errors.email}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <textarea
+          aria-describedby={errors.message ? 'contact-message-error' : undefined}
+          aria-invalid={!!errors.message}
+          aria-label="Message"
+          className={inputClasses}
+          disabled={sending}
+          maxLength={250}
+          name="message"
+          placeholder="What are you working on?"
+          required
+          rows={6}
+        />
+        {errors.message && (
+          <p className="text-sm text-orange-300" id="contact-message-error">
+            {errors.message}
+          </p>
+        )}
+      </div>
       <input autoComplete="off" hidden name="website" tabIndex={-1} />
       {!endpoint && (
         <p className="text-sm text-neutral-300" id="draft-help">
