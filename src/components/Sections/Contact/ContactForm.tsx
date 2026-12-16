@@ -125,7 +125,7 @@ const ContactForm: FC = memo(() => {
         disabled={sending}
         maxLength={250}
         name="message"
-        placeholder="What’s on your mind?"
+        placeholder="What are you working on?"
         required
         rows={6}
       />
