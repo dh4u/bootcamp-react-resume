@@ -1,9 +1,8 @@
 import {ArrowTopRightOnSquareIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import Image from 'next/image';
-import {FC, memo, MouseEvent, useCallback, useEffect, useRef, useState} from 'react';
+import {FC, memo, useRef, useState} from 'react';
 
-import {isMobile} from '../../config';
 import {SectionId, typedPortfolioItems} from '../../data/data';
 import {PaidProject, Project} from '../../data/dataDef';
 import useDetectOutsideClick from '../../hooks/useDetectOutsideClick';
@@ -42,22 +41,17 @@ const TypedPortfolio: FC = memo(() => {
                 Force clients. Stack: ColdFusion, JavaScript, HTML, CSS, MS SQL Server.
               </p>
             </div>
-            <div className="columns-2 gap-4 md:columns-3 lg:columns-4">
-              {paidProjects.map(project => (
-                <PaidProjectCard key={project.title} project={project} />
-              ))}
-            </div>
+            <ProjectGallery projects={paidProjects} />
           </div>
         )}
         <details className="border-t border-neutral-700 pt-6">
-          <summary className="cursor-pointer text-lg font-semibold text-white hover:text-orange-300">
-            Bootcamp projects · HyperionDev, 2020 ({bootcampProjects.length})
+          <summary className="cursor-pointer text-center text-xl font-bold text-white hover:text-orange-300">
+            Bootcamp projects — HyperionDev, 2020
           </summary>
-          <div className="mt-6 columns-1 gap-4 sm:columns-2">
-            {bootcampProjects.map(project => (
-              <BootcampProjectCard key={project.title} project={project} />
-            ))}
-          </div>
+          <p className="mb-6 mt-2 text-center text-sm text-neutral-400">
+            I built these {bootcampProjects.length} projects while studying full-stack web development.
+          </p>
+          <ProjectGallery projects={bootcampProjects} />
         </details>
       </div>
     </Section>
@@ -67,153 +61,75 @@ const TypedPortfolio: FC = memo(() => {
 TypedPortfolio.displayName = 'TypedPortfolio';
 export default TypedPortfolio;
 
-// ─── CLR thumbnail card ───────────────────────────────────────────────────────
+type GalleryProject = PaidProject | Project;
 
-const PaidProjectCard: FC<{project: PaidProject}> = memo(({project}) => {
-  const [mobile, setMobile] = useState(false);
-  const [showOverlay, setShowOverlay] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isMobile) setMobile(true);
-  }, []);
-
-  useDetectOutsideClick(ref as unknown as React.RefObject<HTMLAnchorElement>, () => setShowOverlay(false));
-
-  const handleClick = useCallback(
-    (e: MouseEvent<HTMLDivElement>) => {
-      if (mobile && !showOverlay) {
-        e.preventDefault();
-        setShowOverlay(true);
-      }
-    },
-    [mobile, showOverlay],
-  );
-
-  return (
-    <div className="group relative mb-4 break-inside-avoid overflow-hidden rounded" onClick={handleClick} ref={ref}>
-      {/* Thumbnail */}
-      <Image
-        alt={project.title}
-        className="w-full object-cover"
-        height={200}
-        src={project.image}
-        unoptimized
-        width={300}
-      />
-      {/* Hover overlay */}
-      <div
-        className={classNames(
-          'absolute inset-0 flex flex-col items-center justify-center bg-neutral-900/95 p-3 transition-opacity duration-300',
-          mobile ? (showOverlay ? 'opacity-100' : 'opacity-0') : 'opacity-0 group-hover:opacity-100',
-        )}>
-        <p className="text-center text-xs font-bold text-white">{project.title}</p>
-        <p className="mt-1 text-center text-xs text-neutral-300">{project.description}</p>
+const ProjectGallery: FC<{projects: GalleryProject[]}> = memo(({projects}) => (
+  <div className="-mx-2 flex flex-wrap justify-center gap-y-4">
+    {projects.map(project => (
+      <div className="w-1/2 px-2 md:w-1/3 lg:w-1/4" key={project.title}>
+        <ProjectThumbnail project={project} />
       </div>
-      {/* Label below image */}
-      <p className="mt-1 px-1 text-xs font-semibold text-neutral-300">{project.title}</p>
-    </div>
-  );
-});
+    ))}
+  </div>
+));
 
-// ─── Bootcamp project card ────────────────────────────────────────────────────
-
-const BootcampProjectCard: FC<{project: Project}> = memo(({project}) => {
-  const [mobile, setMobile] = useState(false);
-  const [showOverlay, setShowOverlay] = useState(false);
-  const linkRef = useRef<HTMLAnchorElement>(null);
-  const primaryUrl = project.demo || project.GitHub;
-
-  useEffect(() => {
-    if (isMobile) setMobile(true);
-  }, []);
-
-  useDetectOutsideClick(linkRef, () => setShowOverlay(false));
-
-  const handleItemClick = useCallback(
-    (e: MouseEvent<HTMLElement>) => {
-      if (mobile && !showOverlay) {
-        e.preventDefault();
-        setShowOverlay(true);
-      }
-    },
-    [mobile, showOverlay],
-  );
+const ProjectThumbnail: FC<{project: GalleryProject}> = memo(({project}) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useDetectOutsideClick(ref, () => setOpen(false));
 
   return (
-    <div className="mb-6 break-inside-avoid overflow-hidden rounded bg-neutral-700">
-      {/* Image with overlay */}
-      <div className="group relative">
+    <div ref={ref}>
+      <button
+        aria-expanded={open}
+        aria-label={project.title}
+        className="group relative block aspect-square w-full overflow-hidden rounded focus-visible:ring-2 focus-visible:ring-orange-400"
+        onBlur={() => setOpen(false)}
+        onClick={() => setOpen(!open)}
+        type="button">
         <Image
           alt={project.title}
-          className="w-full object-cover"
-          height={200}
+          className="h-full w-full object-cover object-top"
+          height={250}
           src={project.image}
           unoptimized
-          width={400}
+          width={250}
         />
-        <a
+        <span
           className={classNames(
-            'absolute inset-0 flex flex-col items-center justify-center bg-neutral-900/95 p-4 transition-opacity duration-300',
-            mobile ? (showOverlay ? 'opacity-100' : 'opacity-0') : 'opacity-0 group-hover:opacity-100',
-          )}
-          href={primaryUrl}
-          onClick={handleItemClick}
-          ref={linkRef}
-          rel="noopener noreferrer"
-          target="_blank">
-          <p className="text-center text-sm font-bold text-white">{project.title}</p>
-          <p className="mt-1 text-center text-xs text-neutral-300">{project.overlayText}</p>
-          <ArrowTopRightOnSquareIcon className="absolute bottom-2 right-2 h-4 w-4 text-white" />
-        </a>
-      </div>
-
-      {/* Card body */}
-      <div className="p-4">
-        {/* Title + links */}
-        <div className="flex items-center gap-x-3">
-          <h3 className="flex-1 text-sm font-bold text-white">{project.title}</h3>
-          {project.GitHub && (
-            <a
-              aria-label={`${project.title} GitHub`}
-              className="text-neutral-400 hover:text-white transition-colors"
-              href={project.GitHub}
-              rel="noopener noreferrer"
-              target="_blank">
-              <GithubIcon className="h-5 w-5" />
-            </a>
-          )}
-          {project.demo && (
-            <a
-              aria-label={`${project.title} demo`}
-              className="text-neutral-400 hover:text-white transition-colors"
-              href={project.demo}
-              rel="noopener noreferrer"
-              target="_blank">
-              <ArrowTopRightOnSquareIcon className="h-5 w-5" />
-            </a>
-          )}
-        </div>
-
-        {/* Technology */}
-        {project.technology && (
-          <p className="mt-2 text-xs text-neutral-400">
-            <span className="font-semibold text-neutral-300">Technologies: </span>
-            {project.technology}
-          </p>
+            'absolute inset-0 flex flex-col items-center justify-center bg-neutral-900/95 p-2 text-xs text-neutral-300 transition-opacity',
+            open ? 'opacity-100' : 'opacity-0 [@media(hover:hover)]:group-hover:opacity-100',
+          )}>
+          {'description' in project ? project.description : project.overlayText}
+          {project.technology && <span className="mt-2 hidden text-orange-300 sm:block">{project.technology}</span>}
+        </span>
+      </button>
+      <div className="mt-1 flex items-start gap-2 px-1 text-xs font-semibold text-neutral-300">
+        <h3 className="flex-1">{project.title}</h3>
+        {project.GitHub && (
+          <a
+            aria-label={project.title + ' GitHub'}
+            className="hover:text-orange-300"
+            href={project.GitHub}
+            rel="noopener noreferrer"
+            target="_blank">
+            <GithubIcon className="h-4 w-4" />
+          </a>
         )}
-
-        {/* Features */}
-        {project.features.length > 0 && project.features[0].feature && (
-          <ul className="mt-2 list-inside list-disc space-y-0.5">
-            {project.features.map(f => (
-              <li className="text-xs text-neutral-400" key={f.feature}>
-                {f.feature}
-              </li>
-            ))}
-          </ul>
+        {project.demo && (
+          <a
+            aria-label={project.title + ' demo'}
+            className="hover:text-orange-300"
+            href={project.demo}
+            rel="noopener noreferrer"
+            target="_blank">
+            <ArrowTopRightOnSquareIcon className="h-4 w-4" />
+          </a>
         )}
       </div>
     </div>
   );
 });
+
+ProjectGallery.displayName = 'ProjectGallery';
+ProjectThumbnail.displayName = 'ProjectThumbnail';

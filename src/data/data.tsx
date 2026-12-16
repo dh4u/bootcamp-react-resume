@@ -477,11 +477,11 @@ export const typedPortfolioItems: TypedPortfolioItem = {
       technology: 'ColdFusion, JavaScript, HTML, CSS, MS SQL Server',
     },
     {
-      title: 'Forms Manager',
+      title: 'Intranet Content Management',
       image: clrCMSForm,
       demo: '',
       GitHub: '',
-      description: 'Custom intranet forms builder — create, publish, and collect submissions for any internal process.',
+      description: 'Custom CMS enabling staff to create, categorize, format, and publish announcements to the intranet.',
       features: [],
       technology: 'ColdFusion, JavaScript, HTML, CSS, MS SQL Server',
     },
