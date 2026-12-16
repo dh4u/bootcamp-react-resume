@@ -1,0 +1,50 @@
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  Sender:
+    Type: String
+    Default: contact@scottharvey.dev
+Resources:
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 3
+        ThrottlingRateLimit: 0.1
+      CorsConfiguration:
+        AllowOrigins:
+          - https://portfolio.scottharvey.dev
+          - https://scottharvey.dev
+        AllowHeaders: [content-type]
+        AllowMethods: [POST]
+  Contact:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.handler
+      CodeUri: function/
+      MemorySize: 128
+      Timeout: 8
+      Environment:
+        Variables:
+          SENDER: {Ref: Sender}
+          RECIPIENT: scott.harvey@outlook.com
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ses:SendEmail
+              Resource: {Fn::Sub: 'arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/*'}
+              Condition:
+                StringEquals:
+                  ses:FromAddress: {Ref: Sender}
+                ForAllValues:StringEquals:
+                  ses:Recipients: scott.harvey@outlook.com
+      Events:
+        Submit:
+          Type: HttpApi
+          Properties:
+            ApiId: {Ref: Api}
+            Path: /contact
+            Method: POST
+Outputs:
+  Endpoint:
+    Value: {Fn::Sub: 'https://${Api}.execute-api.${AWS::Region}.amazonaws.com/contact'}
