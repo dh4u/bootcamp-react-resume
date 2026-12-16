@@ -63,7 +63,7 @@ export const heroData: Hero = {
   description: (
     <>
       <p className="text-xl font-semibold text-white sm:text-2xl">Senior Software Engineer</p>
-      <p className="text-[clamp(11px,3.3vw,14px)] font-medium text-orange-200 [text-wrap:balance] min-[800px]:text-lg">
+      <p className="text-[clamp(11px,3.3vw,14px)] font-medium text-orange-200 [text-wrap:balance] [@media(min-width:800px)]:text-lg">
         AI-Native Development · Developer Productivity
         <span className="hidden [@media(min-width:800px)]:inline"> · </span>
         <span className="block [@media(min-width:800px)]:inline">Systems Modernization · Automation</span>
