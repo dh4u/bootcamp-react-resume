@@ -321,12 +321,14 @@ export const experience: TimelineItem[] = [
       <div className="space-y-4 text-left">
         <p>
           I build and maintain web and mobile tools for inventory, fulfillment and delivery. I also develop AI
-          workflows that the team uses to modernize our applications alongside ongoing feature work.
+          workflows to help modernize our applications while we continue delivering features.
         </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
           <li>
-            <strong>Vue 3 migrations.</strong> An early migration with Claude Code took about two weeks. I turned
-            the process into a reusable skill, shared it with the team and completed my latest migration in under a day.
+            <strong>Vue 3 migrations.</strong> I led an incremental Vue 2 to Vue 3 modernization, migrating eight
+            feature modules and their shared foundation library. I developed a reusable, nine-phase Claude Code
+            skill incorporating behavioral verification, automated checks and lessons learned from previous
+            migrations. I packaged the workflow as an internal plugin for team use.
           </li>
           <li>
             <strong>Data quality.</strong> I established a testing standard that checks analytics results against
