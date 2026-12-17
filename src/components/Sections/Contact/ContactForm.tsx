@@ -154,7 +154,7 @@ const ContactForm: FC = memo(() => {
           disabled={sending}
           maxLength={254}
           name="email"
-          placeholder="Where can I reach you?"
+          placeholder="What’s your email address?"
           required
           type="email"
         />
