@@ -327,20 +327,28 @@ export const experience: TimelineItem[] = [
           In reality, I build the web and mobile applications that support cultivation, inventory, fulfillment, and
           delivery across a multi-state cannabis operation, using TypeScript, Vue, React Native, C#/.NET, and PostgreSQL.
         </p>
+        <p>
+          Claude Code has fundamentally changed how I develop software. I use it from the first conversations about
+          what we need to build through the first 36 hours after a deployment.
+        </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
           <li>
-            <strong>Cultivation planning and tracking.</strong> I’m building tools with Vue, TypeScript, and C#/.NET that
-            help cultivation teams plan growing cycles, track growth phases, manage canopy space, and evaluate harvest
-            yields across cultivars.
+            <strong>AI-native development.</strong> I worked with our cultivation team and Claude Code to turn a planning spreadsheet into a specification. Claude Code generated the entire front end under my direction. I review the changes for accuracy and consistency before Claude opens a pull request.
           </li>
           <li>
-            <strong>Vue 3 migrations.</strong> Led the migration of eight application modules and their shared
-            foundation library. Developed a reusable Claude Code skill to standardize and automate subsequent
-            migrations.
+            <strong>Cultivation planning and tracking.</strong> The tools help teams plan growing cycles, track growth phases, manage canopy space, and compare harvest yields across cultivars. One facility uses them today, and the cultivation manager wants to expand to a second.
           </li>
           <li>
-            <strong>Data quality.</strong> I established a testing standard that checks analytics results against
-            independent SQL queries so a bug in the application can’t also produce the expected test result.
+            <strong>Developer productivity.</strong> I’ve built reusable Claude Code skills for daily standups, Vue migrations, and opening pull requests. I’ve shared the standup and migration skills with teammates.
+          </li>
+          <li>
+            <strong>Systems modernization.</strong> I led the Vue 3 migration of eight application modules and their shared foundation library. A teammate used my migration skill to modernize a module he works on.
+          </li>
+          <li>
+            <strong>Automated testing and code review.</strong> I use Claude Code to write unit and integration tests, review code, and walk through the same tasks in old and new versions in a browser to catch regressions. I also established a standard for validating analytics against independent SQL queries.
+          </li>
+          <li>
+            <strong>Production monitoring.</strong> After each deployment, I ask Claude to run smoke tests, check Sentry for regressions at progressively longer intervals over 36 hours, and summarize the results.
           </li>
           <li>
             <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to selected
