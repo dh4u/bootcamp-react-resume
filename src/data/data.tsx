@@ -541,12 +541,11 @@ export const testimonial: TestimonialSection = {
  * Contact section
  */
 export const contact: ContactSection = {
-  headerText: 'Get in touch.',
+  headerText: 'Let’s talk',
   description: (
     <>
       <span className="block">Have a project or opportunity in mind?</span>
       <span className="block">Curious about AI-assisted development?</span>
-      <span className="mt-2 block font-semibold text-orange-400">Let’s talk.</span>
     </>
   ),
   items: [
