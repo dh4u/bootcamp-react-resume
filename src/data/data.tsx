@@ -1,7 +1,8 @@
 import {ArrowDownTrayIcon, ArrowTopRightOnSquareIcon, BuildingOffice2Icon, FlagIcon, MapIcon, SparklesIcon} from '@heroicons/react/24/outline';
-import {memo} from 'react';
+import {memo, ReactNode} from 'react';
 
 import GithubIcon from '../components/Icon/GithubIcon';
+import PlannerConcept from '../components/Sections/PlannerConcept';
 import heroImage from '../images/dc-metro.jpg';
 import portfolioCLRImage from '../images/portfolio/clr-intranet.png';
 import porfolioImage1 from '../images/portfolio/portfolio-1.jpg';
@@ -111,13 +112,9 @@ export const heroData: Hero = {
 export const aboutData: About = {
   profileImage0Src: profilepic0,
   profileImage1Src: profilepic1,
-  description: `I’m a full-stack engineer based in Washington, DC. I’ve always enjoyed finding ways to
-  automate repetitive tasks and make people’s jobs a little easier.
-  <br /><br />These days, that includes my own. After more than two decades in software development, I find
-  myself just as interested in improving how software gets built as I am in building the software itself.
-  Exploring the possibilities of AI has reinvigorated my enthusiasm for the craft.
-  <br /><br />Outside of work, I enjoy cooking, playing guitar, and traveling with my partner. I’ve been
-  fortunate enough to visit about 30 countries across six continents, most recently Greece!`,
+  description: `I’m a full-stack software engineer based in Washington, DC. I’ve always enjoyed figuring out how things work, finding better ways to do them, and making people’s jobs a little easier.
+  <br /><br />These days, that includes my own. Working with AI has reinvigorated my enthusiasm for a craft I’ve enjoyed for more than two decades.
+  <br /><br />Outside of work, I enjoy cooking, playing guitar, and traveling with my partner. We’ve been fortunate enough to visit about 30 countries across six continents, most recently Greece!`,
   aboutItems: [
     {label: 'Location', text: 'Washington, DC', Icon: MapIcon, href: 'https://maps.app.goo.gl/AC666547e7RVKBNx9'},
     {label: 'Nationality', text: 'USA', Icon: FlagIcon, href: 'https://maps.app.goo.gl/dxWKyQukyviLakEb6'},
@@ -135,30 +132,12 @@ export const aboutData: About = {
  * Skills section
  */
 export const skills: SkillGroup[] = [
-  {
-    name: 'AI-native development',
-    description: 'Claude Code skills, agent coordination, custom Model Context Protocol (MCP) servers, and code review.',
-  },
-  {
-    name: 'Developer productivity',
-    description: 'Workflow automation, reusable migration guides, automated review, and continuous integration checks.',
-  },
-  {
-    name: 'Systems modernization',
-    description: 'Incremental framework upgrades, API integration, data modeling, and staged releases.',
-  },
-  {
-    name: 'Quality and reliability',
-    description: 'Root cause analysis, independent data validation, production monitoring, and release verification.',
-  },
-  {
-    name: 'Technical leadership',
-    description: 'Mentoring developers, setting engineering standards, and helping teams adopt AI tools.',
-  },
-  {
-    name: 'Full-stack engineering',
-    description: 'TypeScript, Vue, React, React Native, C#/.NET, SQL Server, PostgreSQL, Oracle, and AWS.',
-  },
+  {name: 'AI development', description: 'Claude Code, reusable skills, agent coordination, and custom MCP servers.'},
+  {name: 'Web and mobile', description: 'TypeScript, Vue 3, React, Next.js, and React Native.'},
+  {name: 'Back end and APIs', description: 'C#/.NET, ColdFusion, REST, and GraphQL.'},
+  {name: 'Databases', description: 'PostgreSQL, SQL Server, and Oracle.'},
+  {name: 'Testing and reliability', description: 'Unit and integration tests, browser automation, SQL validation, and Sentry.'},
+  {name: 'Delivery and infrastructure', description: 'AWS Amplify, Lambda, API Gateway, SES, and continuous integration.'},
 ];
 
 /**
@@ -207,7 +186,7 @@ export const caseStudies = [
   {
     category: 'AI-native development',
     title: 'From a spreadsheet to production with Claude Code',
-    summary: 'Our cultivation team gave us the spreadsheet they used to plan growing cycles. Today, one facility uses the tools we built into our portal, and the cultivation manager wants to bring them to a second.',
+    summary: 'What started as a planning spreadsheet is now a production tool used at one cultivation facility, with a second facility under consideration.',
     highlights: [
       {title: 'Human-led, AI-built', caption: 'I led the development. Claude Code wrote the code.'},
       {
@@ -224,18 +203,23 @@ export const caseStudies = [
     sections: [
       ['The business problem', 'Our cultivation team was trying out a commercial platform. Given the cost per facility, the manager had concerns about how quickly they could get support. Our team was asked to bring the planning work they did in a spreadsheet into our existing portal.'],
       ['The requirements', 'I started by walking Claude through the spreadsheet. We made a list of questions, some of which only the people using it could answer. I took those questions back to cultivation, brought their answers into the conversation, and repeated the process until we had a specification.'],
-      ['Building the planner', 'My manager built the back end. I directed the front-end work and used Claude Code to generate all of the Vue and TypeScript code for the planner’s UI. Before implementation, I ran a premortem skill against the specification and had Claude address the risks I thought were worth fixing.'],
-      ['The live demo', 'During a meeting, the cultivation manager shared his screen and explained how a feature worked. I took a screenshot, gave it to Claude along with his explanation, and asked it to add that feature to our working planner demo. About eight minutes later, I was demoing it to him. We were still in the same meeting.'],
+      ['Building the planner', 'My manager built the back end. I directed the front-end work and used Claude Code to generate all of the Vue and TypeScript code for the planner’s UI. Before implementation, I ran a premortem skill against the specification and had Claude address the risks I thought were worth fixing.', <PlannerConcept key="planner" />],
+      ['The live demo', 'We already had a working planner when the cultivation manager shared his screen during a meeting and walked me through a feature he wanted to add. I took a screenshot, gave it to Claude along with his explanation, and asked it to add that feature to our working planner demo. About eight minutes later, I was demoing it to him. We were still in the same meeting.'],
       ['Checking the work', 'I use Claude Code to write unit and integration tests and compare old and new behavior in the browser. For the planner, I ran a code review skill and had Claude address the findings that mattered. I then checked the changes myself for accuracy and consistency before using a skill I wrote to have Claude open the pull request.'],
       ['After deployment', 'I ask Claude to smoke test the deployment and monitor Sentry for regressions. It checks every 15 minutes for four hours, every 30 minutes for the next four, and hourly through hour 36, then summarizes what it found.'],
       ['The outcome', 'The team now plans growing cycles, tracks growth phases, manages canopy space, and compares harvest yields across cultivars in the portal. Building these tools in-house has eliminated the need to purchase the commercial suite and pay recurring licensing fees at each facility. We’re building software around the way our cultivation team actually works, and they have a direct say in how it evolves.'],
-    ],
+    ] as [string, ReactNode, ReactNode?][],
     technology: 'Claude Code · Vue · TypeScript · C#/.NET · Sentry',
   },
   {
     category: 'Systems modernization',
     title: 'Turning a Vue migration into a reusable workflow',
-    summary: 'How I used the largest module in a legacy application to work out a migration process for the rest.',
+    summary: 'Eight application modules, one shared library, and a reusable Claude Code skill that another developer adopted.',
+    highlights: [
+      {title: '8 modules', caption: 'Migrated to Vue 3'},
+      {title: '7 of 8', caption: 'Use the same data grid'},
+      {title: '9 phases', caption: 'In the reusable migration skill'},
+    ],
     challenge:
       'We needed to move from Vue 2 to Vue 3 while continuing to ship features. A module could compile successfully and still behave differently for someone using it. I needed a way to catch those differences before moving on.',
     approach:
@@ -306,8 +290,12 @@ export const caseStudies = [
   {
     category: 'Business process automation',
     title: 'Building The Eye from the ground up',
-    summary:
-      'Over 11 years at the Council for Logistics Research, I developed an enterprise application that centralized business data, automated administrative workflows, and supported government contracting compliance.',
+    summary: 'I built an internal application that replaced paper timesheets and brought purchasing, expenses, and employee records together at the Council for Logistics Research.',
+    highlights: [
+      {title: '11 years', caption: 'Building and evolving The Eye'},
+      {title: 'Timekeeping', caption: 'Signed off by a DCAA auditor'},
+      {title: 'Team leadership', caption: 'Managing and mentoring junior developers'},
+    ],
     challenge: (
       <>
         When I joined CLR, we each had to fill out a paper timesheet every day and leave it on our desk for
@@ -689,35 +677,26 @@ export const experience: TimelineItem[] = [
           When people ask me what I do for a living, I like to tell them I sell weed. The reactions never get old.
         </p>
         <p>
-          In reality, I build the web and mobile applications that support cultivation, inventory, fulfillment, and
-          delivery across a multi-state cannabis operation, using TypeScript, Vue, React Native, C#/.NET, and PostgreSQL.
-        </p>
-        <p>
-          Claude Code has fundamentally changed how I develop software. I use it from the first conversations about
-          what we need to build through the first 36 hours after a deployment.
+          I build web and mobile applications for cultivation, inventory, fulfillment, and delivery using TypeScript,
+          Vue, React Native, C#/.NET, and PostgreSQL.
         </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
           <li>
-            <strong>AI-native development.</strong> I worked with our cultivation team and Claude Code to turn a planning spreadsheet into a specification. Claude Code generated the entire front end under my direction. I review the changes for accuracy and consistency before Claude opens a pull request.
+            <strong>Cultivation planning.</strong> I led front-end development of an in-house planner that eliminated
+            the need for per-facility licensing fees. I worked with cultivation to define the requirements, directed
+            Claude Code through implementation, and reviewed the changes.
           </li>
           <li>
-            <strong>Cultivation planning and tracking.</strong> The tools help teams plan growing cycles, track growth phases, manage canopy space, and compare harvest yields across cultivars. One facility uses them today, and the cultivation manager wants to expand to a second.
+            <strong>Modernization.</strong> I led the Vue 3 migration of eight modules and a shared library.
+            A teammate used the migration skill I wrote to modernize another module.
           </li>
           <li>
-            <strong>Developer productivity.</strong> I’ve built reusable Claude Code skills for daily standups, Vue migrations, and opening pull requests. I’ve shared the standup and migration skills with teammates.
+            <strong>Developer tools.</strong> I built Claude Code skills for daily standups and pull requests and
+            designed a read-only MCP server that limits which data AI tools can access.
           </li>
           <li>
-            <strong>Systems modernization.</strong> I led the Vue 3 migration of eight application modules and their shared foundation library. A teammate used my migration skill to modernize a module he works on.
-          </li>
-          <li>
-            <strong>Automated testing and code review.</strong> I use Claude Code to write unit and integration tests, review code, and walk through the same tasks in old and new versions in a browser to catch regressions. I also established a standard for validating analytics against independent SQL queries.
-          </li>
-          <li>
-            <strong>Production monitoring.</strong> After each deployment, I ask Claude to run smoke tests, check Sentry for regressions at progressively longer intervals over 36 hours, and summarize the results.
-          </li>
-          <li>
-            <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to selected
-            data while limiting what they can request.
+            <strong>Quality.</strong> I use Claude Code for automated tests, browser comparisons, and post-release
+            monitoring in Sentry. I also established a standard for testing analytics against independent SQL queries.
           </li>
         </ul>
       </div>
@@ -906,12 +885,11 @@ export const testimonial: TestimonialSection = {
  * Contact section
  */
 export const contact: ContactSection = {
-  headerText: 'Get in touch.',
+  headerText: 'Let’s talk',
   description: (
     <>
       <span className="block">Have a project or opportunity in mind?</span>
       <span className="block">Curious about AI-assisted development?</span>
-      <span className="mt-2 block font-semibold text-orange-400">Let’s talk.</span>
     </>
   ),
   items: [
