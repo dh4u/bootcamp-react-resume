@@ -26,7 +26,7 @@ const Resume: FC = memo(() => {
         </ResumeSection>
         <ResumeSection id={SectionId.Education} title="Education & Certifications">
           {education.map((item, index) => (
-            <TimelineItem item={item} key={`${item.title}-${index}`} />
+            <TimelineItem compact item={item} key={`${item.title}-${index}`} />
           ))}
         </ResumeSection>
       </div>

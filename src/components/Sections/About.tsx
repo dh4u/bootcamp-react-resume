@@ -16,15 +16,15 @@ const About: FC = memo(() => {
         <div className="flex justify-center gap-6 sm:col-span-3 sm:flex-col sm:justify-start">
           {!!profileImage0Src && (
             <div className="flex justify-center">
-              <div className="relative h-24 w-24 overflow-hidden rounded-xl md:h-32 md:w-32">
-                <Image alt="about-me-image" className="h-full w-full object-cover" src={profileImage0Src} />
+              <div className="relative h-28 w-28 overflow-hidden rounded-xl md:h-36 md:w-36">
+                <Image alt="Scott in Nepal" className="h-full w-full object-cover" src={profileImage0Src} />
               </div>
             </div>
           )}
           {!!profileImage1Src && (
             <div className="flex justify-center">
-              <div className="relative h-24 w-24 overflow-hidden rounded-xl md:h-32 md:w-32">
-                <Image alt="about-me-image-1" className="h-full w-full object-cover" src={profileImage1Src} />
+              <div className="relative h-28 w-28 overflow-hidden rounded-xl md:h-36 md:w-36">
+                <Image alt="Scott Harvey" className="h-full w-full object-cover" src={profileImage1Src} />
               </div>
             </div>
           )}
@@ -39,7 +39,7 @@ const About: FC = memo(() => {
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {aboutItems.map(({label, text, Icon, href}, idx) => (
               <li className="col-span-1 flex items-start gap-x-2" key={idx}>
-                {Icon && <Icon className="h-5 w-5 text-white" />}
+                {Icon && <Icon className="h-5 w-5 shrink-0 text-white" />}
                 <span className="text-sm font-bold text-white">{label}:</span>
                 {href ? (
                   <span className="text-sm text-gray-300">
