@@ -58,26 +58,20 @@ const TypedPortfolio: FC = memo(() => {
                   [
                     ['The challenge', study.challenge],
                     ...(study.detail ? [[study.detail.label, study.detail.text]] : []),
-                    [
-                      'My approach',
-                      study.approach,
-                      study.gallery && (
-                        <div className="space-y-4" key="gallery">
-                          <h3 className="font-semibold text-white">Application screenshots</h3>
-                          <ProjectGallery projects={typedPortfolioItems[study.gallery]} />
-                        </div>
-                      ),
-                    ],
+                    ['My approach', study.approach],
+                    ...(study.gallery
+                      ? [['Application Screenshots', null, <ProjectGallery key="gallery" projects={typedPortfolioItems[study.gallery]} />]]
+                      : []),
                     ['The result', study.result],
                     ['What I learned', study.lesson],
                   ] as [string, ReactNode, ReactNode?][]
                 )).map(([label, text, illustration]) => (
                   <div className="grid gap-2 md:grid-cols-[12rem_1fr]" key={label}>
                     <h3 className="text-lg font-semibold text-white">{label}</h3>
-                    <p className="max-w-prose leading-relaxed">{text}</p>
-                    {illustration && <div className={classNames('mt-2', study.gallery ? 'md:col-span-2' : 'md:col-start-2')}>
+                    <div className="min-w-0 space-y-4">
+                      {text && <p className="max-w-prose leading-relaxed">{text}</p>}
                       {illustration}
-                    </div>}
+                    </div>
                   </div>
                 ))}
                 <p className="border-t border-neutral-600 pt-3 text-sm text-neutral-300">{study.technology}</p>
@@ -96,11 +90,9 @@ export default TypedPortfolio;
 type GalleryProject = PaidProject | Project;
 
 const ProjectGallery: FC<{projects: GalleryProject[]}> = memo(({projects}) => (
-  <div className="-mx-2 flex flex-wrap justify-center gap-y-4">
+  <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
     {projects.map(project => (
-      <div className="w-1/2 px-2 md:w-1/3 lg:w-1/4" key={project.title}>
-        <ProjectThumbnail project={project} />
-      </div>
+      <ProjectThumbnail key={project.title} project={project} />
     ))}
   </div>
 ));
