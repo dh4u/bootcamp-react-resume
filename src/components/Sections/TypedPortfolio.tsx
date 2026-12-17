@@ -18,8 +18,8 @@ const TypedPortfolio: FC = memo(() => {
       <div className="relative flex min-h-[clamp(14rem,24vw,22rem)] items-end justify-center px-4 pb-8 sm:pb-10">
         <Image alt="" className="object-cover object-[50%_48%] 2xl:object-[50%_42%]" fill sizes="100vw" src={everest} />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-neutral-900" />
-        <h2 className="relative text-center text-2xl font-bold text-white drop-shadow-md sm:text-3xl">
-          Engineering case studies
+        <h2 className="relative text-center text-4xl font-bold text-white drop-shadow-md [text-wrap:balance] sm:text-5xl">
+          Engineering Case Studies
         </h2>
       </div>
       <div className="px-4 pb-16 pt-4 md:pb-24 lg:px-8">
@@ -31,16 +31,30 @@ const TypedPortfolio: FC = memo(() => {
                   <span className="block text-xs font-semibold uppercase tracking-widest text-orange-300">
                     {study.category}
                   </span>
-                  <span className="mt-2 block text-xl font-bold text-white">{study.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-neutral-300">{study.summary}</span>
+                  <span className="mt-2 block text-[26px] font-bold leading-tight text-white [text-wrap:balance]">{study.title}</span>
+                  <span className="mt-2 block text-base leading-relaxed text-neutral-300">{study.summary}</span>
                 </span>
                 <ChevronDownIcon
                   aria-hidden="true"
                   className="h-5 w-5 shrink-0 text-orange-300 group-open/study:rotate-180"
                 />
               </summary>
-              <div className="mx-5 space-y-5 border-t border-neutral-600 py-6 sm:mx-6">
-                {(
+              <div
+                className={classNames(
+                  'mx-5 space-y-5 pb-6 sm:mx-6',
+                  !study.highlights && 'border-t border-neutral-600 pt-6',
+                )}>
+                {study.highlights && (
+                  <ul className="grid gap-6 text-center sm:pb-1 md:grid-cols-3">
+                    {study.highlights.map(({title, caption}) => (
+                      <li className="border-l-4 border-orange-500 bg-white p-5 text-neutral-900" key={title}>
+                        <h3 className="text-[22px] font-bold leading-tight text-orange-700 [text-wrap:balance]">{title}</h3>
+                        {caption && <p className="mt-2 text-sm leading-relaxed [text-wrap:balance]">{caption}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {(study.sections ?? (
                   [
                     ['The challenge', study.challenge],
                     ...(study.detail ? [[study.detail.label, study.detail.text]] : []),
@@ -48,9 +62,9 @@ const TypedPortfolio: FC = memo(() => {
                     ['The result', study.result],
                     ['What I learned', study.lesson],
                   ] as [string, ReactNode][]
-                ).map(([label, text]) => (
-                  <div className="grid gap-2 md:grid-cols-[10rem_1fr]" key={label}>
-                    <h3 className="font-semibold text-white">{label}</h3>
+                )).map(([label, text]) => (
+                  <div className="grid gap-2 md:grid-cols-[12rem_1fr]" key={label}>
+                    <h3 className="text-lg font-semibold text-white">{label}</h3>
                     <p className="max-w-prose leading-relaxed">{text}</p>
                   </div>
                 ))}

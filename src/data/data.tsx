@@ -205,6 +205,34 @@ export const portfolioItems: PortfolioItem[] = [
 
 export const caseStudies = [
   {
+    category: 'AI-native development',
+    title: 'From a spreadsheet to production with Claude Code',
+    summary: 'Our cultivation team gave us the spreadsheet they used to plan growing cycles. Today, one facility uses the tools we built into our portal, and the cultivation manager wants to bring them to a second.',
+    highlights: [
+      {title: 'Human-led, AI-built', caption: 'I led the development. Claude Code wrote the code.'},
+      {
+        title: '~8 minutes',
+        caption: (
+          <>
+            From screenshot to<br />
+            working feature demo
+          </>
+        ),
+      },
+      {title: '36 hours', caption: 'Automated regression monitoring with Sentry'},
+    ],
+    sections: [
+      ['The business problem', 'Our cultivation team was trying out a commercial platform. Given the cost per facility, the manager had concerns about how quickly they could get support. Our team was asked to bring the planning work they did in a spreadsheet into our existing portal.'],
+      ['The requirements', 'I started by walking Claude through the spreadsheet. We made a list of questions, some of which only the people using it could answer. I took those questions back to cultivation, brought their answers into the conversation, and repeated the process until we had a specification.'],
+      ['Building the planner', 'My manager built the back end. I directed the front-end work and used Claude Code to generate all of the Vue and TypeScript code for the planner’s UI. Before implementation, I ran a premortem skill against the specification and had Claude address the risks I thought were worth fixing.'],
+      ['The live demo', 'During a meeting, the cultivation manager shared his screen and explained how a feature worked. I took a screenshot, gave it to Claude along with his explanation, and asked it to add that feature to our working planner demo. About eight minutes later, I was demoing it to him. We were still in the same meeting.'],
+      ['Checking the work', 'I use Claude Code to write unit and integration tests and compare old and new behavior in the browser. For the planner, I ran a code review skill and had Claude address the findings that mattered. I then checked the changes myself for accuracy and consistency before using a skill I wrote to have Claude open the pull request.'],
+      ['After deployment', 'I ask Claude to smoke test the deployment and monitor Sentry for regressions. It checks every 15 minutes for four hours, every 30 minutes for the next four, and hourly through hour 36, then summarizes what it found.'],
+      ['The outcome', 'The team now plans growing cycles, tracks growth phases, manages canopy space, and compares harvest yields across cultivars in the portal. Building these tools in-house has eliminated the need to purchase the commercial suite and pay recurring licensing fees at each facility. We’re building software around the way our cultivation team actually works, and they have a direct say in how it evolves.'],
+    ],
+    technology: 'Claude Code · Vue · TypeScript · C#/.NET · Sentry',
+  },
+  {
     category: 'Systems modernization',
     title: 'Turning a Vue migration into a reusable workflow',
     summary: 'How I used the largest module in a legacy application to work out a migration process for the rest.',
@@ -664,20 +692,28 @@ export const experience: TimelineItem[] = [
           In reality, I build the web and mobile applications that support cultivation, inventory, fulfillment, and
           delivery across a multi-state cannabis operation, using TypeScript, Vue, React Native, C#/.NET, and PostgreSQL.
         </p>
+        <p>
+          Claude Code has fundamentally changed how I develop software. I use it from the first conversations about
+          what we need to build through the first 36 hours after a deployment.
+        </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
           <li>
-            <strong>Cultivation planning and tracking.</strong> I’m building tools with Vue, TypeScript, and C#/.NET that
-            help cultivation teams plan growing cycles, track growth phases, manage canopy space, and evaluate harvest
-            yields across cultivars.
+            <strong>AI-native development.</strong> I worked with our cultivation team and Claude Code to turn a planning spreadsheet into a specification. Claude Code generated the entire front end under my direction. I review the changes for accuracy and consistency before Claude opens a pull request.
           </li>
           <li>
-            <strong>Vue 3 migrations.</strong> Led the migration of eight application modules and their shared
-            foundation library. Developed a reusable Claude Code skill to standardize and automate subsequent
-            migrations.
+            <strong>Cultivation planning and tracking.</strong> The tools help teams plan growing cycles, track growth phases, manage canopy space, and compare harvest yields across cultivars. One facility uses them today, and the cultivation manager wants to expand to a second.
           </li>
           <li>
-            <strong>Data quality.</strong> I established a testing standard that checks analytics results against
-            independent SQL queries so a bug in the application can’t also produce the expected test result.
+            <strong>Developer productivity.</strong> I’ve built reusable Claude Code skills for daily standups, Vue migrations, and opening pull requests. I’ve shared the standup and migration skills with teammates.
+          </li>
+          <li>
+            <strong>Systems modernization.</strong> I led the Vue 3 migration of eight application modules and their shared foundation library. A teammate used my migration skill to modernize a module he works on.
+          </li>
+          <li>
+            <strong>Automated testing and code review.</strong> I use Claude Code to write unit and integration tests, review code, and walk through the same tasks in old and new versions in a browser to catch regressions. I also established a standard for validating analytics against independent SQL queries.
+          </li>
+          <li>
+            <strong>Production monitoring.</strong> After each deployment, I ask Claude to run smoke tests, check Sentry for regressions at progressively longer intervals over 36 hours, and summarize the results.
           </li>
           <li>
             <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to selected
