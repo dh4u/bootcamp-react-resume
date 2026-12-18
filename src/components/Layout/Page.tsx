@@ -1,12 +1,13 @@
 import {NextPage} from 'next';
 import Head from 'next/head';
-import {useRouter} from 'next/router';
 import {memo, PropsWithChildren} from 'react';
 
 import {HomepageMeta} from '../../data/dataDef';
 
 const Page: NextPage<PropsWithChildren<HomepageMeta>> = memo(({children, title, description}) => {
-  const {asPath: pathname} = useRouter();
+  const site = 'https://www.scottharvey.dev/';
+  const image = site + 'social-card.jpg';
+  const alt = 'Scott Harvey, Senior Software Engineer in Washington, DC, against a Metro station backdrop.';
 
   return (
     <>
@@ -15,7 +16,7 @@ const Page: NextPage<PropsWithChildren<HomepageMeta>> = memo(({children, title, 
         <meta content={description} name="description" />
 
         {/* several domains list the same content, make sure google knows we mean this one. */}
-        <link href={`https://reactresume.com${pathname}`} key="canonical" rel="canonical" />
+        <link href={site} key="canonical" rel="canonical" />
 
         <link href="/favicon.ico" rel="icon" sizes="any" />
         <link href="/icon.svg" rel="icon" type="image/svg+xml" />
@@ -25,9 +26,18 @@ const Page: NextPage<PropsWithChildren<HomepageMeta>> = memo(({children, title, 
         {/* Open Graph : https://ogp.me/ */}
         <meta content={title} property="og:title" />
         <meta content={description} property="og:description" />
-        <meta content={`https://reactresume.com${pathname}`} property="og:url" />
+        <meta content={site} property="og:url" />
+
+        <meta content="website" property="og:type" />
+        <meta content={image} property="og:image" />
+        <meta content="1200" property="og:image:width" />
+        <meta content="630" property="og:image:height" />
+        <meta content={alt} property="og:image:alt" />
 
         {/* Twitter: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/markup */}
+        <meta content="summary_large_image" name="twitter:card" />
+        <meta content={image} name="twitter:image" />
+        <meta content={alt} name="twitter:image:alt" />
         <meta content={title} name="twitter:title" />
         <meta content={description} name="twitter:description" />
       </Head>
