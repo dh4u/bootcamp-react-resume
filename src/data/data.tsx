@@ -188,7 +188,7 @@ export const caseStudies = [
     title: 'From a spreadsheet to production with Claude Code',
     summary: 'One cultivation facility now plans growing cycles in our portal instead of a spreadsheet, avoiding recurring licensing fees. A second facility is under consideration.',
     highlights: [
-      {title: 'Human-led, AI-built', caption: 'I led the development. Claude Code wrote the code.'},
+      {title: 'Human-led, AI-built', caption: 'I made the engineering decisions. Claude Code wrote the front-end code.'},
       {
         title: '~8 minutes',
         caption: (

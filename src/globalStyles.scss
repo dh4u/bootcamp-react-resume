@@ -73,3 +73,7 @@ a.link:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+html:has(#portfolio dialog[open]) {
+  overflow: hidden;
+}
