@@ -30,8 +30,8 @@ const Page: NextPage<PropsWithChildren<HomepageMeta>> = memo(({children, title, 
 
         <meta content="website" property="og:type" />
         <meta content={image} property="og:image" />
-        <meta content="1200" property="og:image:width" />
-        <meta content="630" property="og:image:height" />
+        <meta content="2400" property="og:image:width" />
+        <meta content="1260" property="og:image:height" />
         <meta content={alt} property="og:image:alt" />
 
         {/* Twitter: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/markup */}
