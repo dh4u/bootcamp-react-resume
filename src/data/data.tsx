@@ -2,7 +2,7 @@ import {ArrowDownTrayIcon, ArrowTopRightOnSquareIcon, BuildingOffice2Icon, FlagI
 import {memo} from 'react';
 
 import GithubIcon from '../components/Icon/GithubIcon';
-import heroImage from '../images/dc-metro.jpg';
+import heroImage from '../images/dc-metro.webp';
 import portfolioCLRImage from '../images/portfolio/clr-intranet.png';
 import porfolioImage1 from '../images/portfolio/portfolio-1.jpg';
 import portfolioSiteImage from '../images/portfolio/scottharvey-dev.jpg';
@@ -10,8 +10,8 @@ import typedPortfolioImage2 from '../images/portfolio/thumbnails/bootcamp-cars.v
 import typedPortfolioImage3 from '../images/portfolio/thumbnails/bootcamp-currency-converter-and-monte-game.2.thumbnail.png';
 import typedPortfolioImage4 from '../images/portfolio/thumbnails/bootcamp-current-weather.1.thumbnail.png';
 import typedPortfolioImage1 from '../images/portfolio/thumbnails/bootcamp-to-do.thumbnail.png';
-import profilepic0 from '../images/profilepic.nepal.1.jpg';
-import profilepic1 from '../images/profilepic.png';
+import profilepic0 from '../images/profilepic.nepal.1.webp';
+import profilepic1 from '../images/profilepic.webp';
 import testimonialImage from '../images/testimonial.webp';
 import {
   About,
