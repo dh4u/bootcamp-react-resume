@@ -187,7 +187,11 @@ const ContactForm: FC = memo(() => {
           required
           rows={8}
         />
-        <p className="text-right text-sm tabular-nums text-neutral-300" id="contact-count">
+        <p
+          aria-atomic="true"
+          className="text-right text-sm tabular-nums text-neutral-300"
+          id="contact-count"
+          role="status">
           {messageLength.toLocaleString('en-US')} / {messageLimit.toLocaleString('en-US')}
           <span className="sr-only"> characters</span>
         </p>
