@@ -31,29 +31,20 @@ const About: FC = memo(() => {
         </div>
         <div className="flex flex-col gap-y-6 sm:col-span-9">
           <div className="flex flex-col gap-y-2">
-            <h2 className="text-2xl font-bold text-white">About me</h2>
+            <h2 className="text-2xl font-bold text-white">About Me</h2>
             <div
               className="prose prose-sm text-gray-300 sm:prose-base"
               dangerouslySetInnerHTML={{__html: description}}></div>
           </div>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {aboutItems.map(({label, text, Icon, href}, idx) => (
-              <li className="col-span-1 flex items-start gap-x-2" key={idx}>
+          <ul className="grid grid-cols-1 gap-x-5 gap-y-3 [@media(min-width:960px)]:grid-cols-2">
+            {aboutItems.map(({label, text, Icon, href}) => (
+              <li className="col-span-1 flex items-start gap-x-2" key={label}>
                 {Icon && <Icon className="h-5 w-5 shrink-0 text-white" />}
                 <span className="text-sm font-bold text-white">{label}:</span>
                 {href ? (
-                  <span className="text-sm text-gray-300">
-                    <a
-                      href={href}
-                      rel="noopener noreferrer"
-                      style={{
-                        color: 'rgb(209, 213, 219)',
-                        fontWeight: 'bolder',
-                      }}
-                      target="_blank">
-                      {text}
-                    </a>
-                  </span>
+                  <a className="link text-sm text-gray-300" href={href} rel="noopener noreferrer" target="_blank">
+                    {text}
+                  </a>
                 ) : (
                   <span className="text-sm text-gray-300">{text}</span>
                 )}
