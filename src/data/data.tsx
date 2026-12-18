@@ -80,10 +80,12 @@ export const heroData: Hero = {
   description: (
     <>
       <p className="text-xl font-semibold text-white sm:text-2xl">Senior Software Engineer</p>
-      <p className="text-[clamp(11px,3.3vw,14px)] font-medium text-orange-200 [text-wrap:balance] [@media(min-width:800px)]:text-lg">
-        AI-Native Development · Developer Productivity
+      <p className="text-sm font-medium text-orange-200 [text-wrap:balance] [@media(min-width:800px)]:text-lg">
+        AI-Native Development<span className="[@media(max-width:359px)]:hidden"> · </span>
+        <span className="[@media(max-width:359px)]:block">Developer Productivity</span>
         <span className="hidden [@media(min-width:800px)]:inline"> · </span>
-        <span className="block [@media(min-width:800px)]:inline">Systems Modernization · Automation</span>
+        <span className="block [@media(min-width:800px)]:inline">Systems Modernization<span className="[@media(max-width:359px)]:hidden"> · </span>
+          <span className="[@media(max-width:359px)]:block">Automation</span></span>
       </p>
       <p className="max-w-2xl text-base text-white sm:text-lg">
         I’ve spent over 20 years building software that automates everyday work.{' '}
@@ -301,7 +303,7 @@ export const caseStudies = [
     title: 'How I turn GitHub activity into standup notes and Jira updates',
     summary: (
       <>
-        “Summarize what I did on my previous workday and move Jira tickets accordingly.”{' '}
+        “Summarize what I did yesterday and move Jira tickets accordingly.”{' '}
         <span className="inline-block whitespace-nowrap text-orange-300">
           → <code>/standup</code>
         </span>
@@ -312,7 +314,7 @@ export const caseStudies = [
     approach:
       'What started as a simple prompt evolved into a Claude Code command, /standup, that gathers my commits and pull requests across projects, verifies which branches contain each change, and matches the work to Jira tickets. I added the branch checks after discovering that four production merges were missing from a recap based on open pull requests alone.',
     result:
-      'I run /standup for the previous workday. For example, /standup Wednesday gives me Tuesday’s work. The command updates Jira and prepares my standup notes, leading with what shipped and crediting reviewers. Each ticket move cites a commit or pull request. On Fridays, I run /standup-fri [day] to do the same work and sweep all my in-progress tickets for anything the daily checks missed.',
+      'I run /standup to recap yesterday’s work. I can also specify the day I want. On Friday, for example, /standup and /standup Thursday both recap Thursday’s work. The command updates Jira and prepares my standup notes, leading with what shipped and crediting reviewers. Each ticket move cites a commit or pull request. On Fridays, I run /standup-fri [day] to do the same work and sweep all my in-progress tickets for anything the daily checks missed.',
     lesson:
       'A daily check can miss a ticket that hasn’t had any recent activity. Starting the Friday sweep from the Jira board gives me a second way to catch work that’s fallen through the cracks.',
     technology: 'Claude Code · GitHub · Jira',
