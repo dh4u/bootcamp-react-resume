@@ -16,44 +16,35 @@ const About: FC = memo(() => {
         <div className="flex justify-center gap-6 sm:col-span-3 sm:flex-col sm:justify-start">
           {!!profileImage0Src && (
             <div className="flex justify-center">
-              <div className="relative h-24 w-24 overflow-hidden rounded-xl md:h-32 md:w-32">
-                <Image alt="about-me-image" className="h-full w-full object-cover" src={profileImage0Src} />
+              <div className="relative h-28 w-28 overflow-hidden rounded-xl md:h-36 md:w-36">
+                <Image alt="Scott in Nepal" className="h-full w-full object-cover" src={profileImage0Src} />
               </div>
             </div>
           )}
           {!!profileImage1Src && (
             <div className="flex justify-center">
-              <div className="relative h-24 w-24 overflow-hidden rounded-xl md:h-32 md:w-32">
-                <Image alt="about-me-image-1" className="h-full w-full object-cover" src={profileImage1Src} />
+              <div className="relative h-28 w-28 overflow-hidden rounded-xl md:h-36 md:w-36">
+                <Image alt="Scott Harvey" className="h-full w-full object-cover" src={profileImage1Src} />
               </div>
             </div>
           )}
         </div>
         <div className="flex flex-col gap-y-6 sm:col-span-9">
           <div className="flex flex-col gap-y-2">
-            <h2 className="text-2xl font-bold text-white">About me</h2>
+            <h2 className="text-2xl font-bold text-white">About Me</h2>
             <div
               className="prose prose-sm text-gray-300 sm:prose-base"
               dangerouslySetInnerHTML={{__html: description}}></div>
           </div>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {aboutItems.map(({label, text, Icon, href}, idx) => (
-              <li className="col-span-1 flex items-start gap-x-2" key={idx}>
-                {Icon && <Icon className="h-5 w-5 text-white" />}
+          <ul className="grid grid-cols-1 gap-x-5 gap-y-3 [@media(min-width:960px)]:grid-cols-2">
+            {aboutItems.map(({label, text, Icon, href}) => (
+              <li className="col-span-1 flex items-start gap-x-2" key={label}>
+                {Icon && <Icon className="h-5 w-5 shrink-0 text-white" />}
                 <span className="text-sm font-bold text-white">{label}:</span>
                 {href ? (
-                  <span className="text-sm text-gray-300">
-                    <a
-                      href={href}
-                      rel="noopener noreferrer"
-                      style={{
-                        color: 'rgb(209, 213, 219)',
-                        fontWeight: 'bolder',
-                      }}
-                      target="_blank">
-                      {text}
-                    </a>
-                  </span>
+                  <a className="link text-sm text-gray-300" href={href} rel="noopener noreferrer" target="_blank">
+                    {text}
+                  </a>
                 ) : (
                   <span className="text-sm text-gray-300">{text}</span>
                 )}
