@@ -9,7 +9,7 @@ const subjects = new Map([
 exports.handler = async ({headers, body, isBase64Encoded}) => {
   const subject = subjects.get(headers.origin);
   if (!subject) return {statusCode: 403};
-  if (isBase64Encoded || !body || body.length > 4096 || !/^application\/json(;|$)/i.test(headers['content-type'])) {
+  if (isBase64Encoded || !body || body.length > 8192 || !/^application\/json(;|$)/i.test(headers['content-type'])) {
     return {statusCode: 400};
   }
   let data;
@@ -24,7 +24,7 @@ exports.handler = async ({headers, body, isBase64Encoded}) => {
     ![name, email, message].every(v => typeof v === 'string' && v.trim()) ||
     name.length > 100 ||
     /[\r\n]/.test(name) ||
-    message.length > 250 ||
+    message.length > 2000 ||
     email.length > 254 ||
     !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)
   )
