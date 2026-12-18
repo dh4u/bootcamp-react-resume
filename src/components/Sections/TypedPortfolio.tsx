@@ -1,14 +1,12 @@
-import {ArrowTopRightOnSquareIcon, ChevronDownIcon} from '@heroicons/react/24/outline';
+import {ChevronDownIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import Image from 'next/image';
-import {FC, memo, ReactNode, useId, useRef, useState} from 'react';
+import {FC, memo, ReactNode} from 'react';
 
 import {caseStudies, SectionId, typedPortfolioItems} from '../../data/data';
-import {PaidProject, Project} from '../../data/dataDef';
-import useDetectOutsideClick from '../../hooks/useDetectOutsideClick';
 import everest from '../../images/everest.webp';
-import GithubIcon from '../Icon/GithubIcon';
 import Section from '../Layout/Section';
+import {ProjectGallery, ReportFlow} from './StudyPreview';
 
 // ─── Main component ──────────────────────────────────────────────────────────
 
@@ -104,82 +102,6 @@ const TypedPortfolio: FC = memo(() => {
 TypedPortfolio.displayName = 'TypedPortfolio';
 export default TypedPortfolio;
 
-type GalleryProject = PaidProject | Project;
-
-const ProjectGallery: FC<{projects: GalleryProject[]}> = memo(({projects}) => (
-  <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-    {projects.map(project => (
-      <ProjectThumbnail key={project.title} project={project} />
-    ))}
-  </div>
-));
-
-const ProjectThumbnail: FC<{project: GalleryProject}> = memo(({project}) => {
-  const descriptionId = useId();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useDetectOutsideClick(ref, () => setOpen(false));
-
-  return (
-    <div ref={ref}>
-      <button
-        aria-describedby={descriptionId}
-        aria-expanded={open}
-        aria-label={project.title}
-        className="group relative block aspect-square w-full overflow-hidden rounded focus-visible:ring-2 focus-visible:ring-orange-400"
-        onBlur={() => setOpen(false)}
-        onClick={() => setOpen(!open)}
-        type="button">
-        <Image
-          alt={project.title}
-          className="h-full w-full object-cover object-top"
-          height={250}
-          src={project.image}
-          unoptimized
-          width={250}
-        />
-        <span
-          className={classNames(
-            'absolute inset-0 flex flex-col items-center justify-center bg-neutral-900/95 p-2 text-xs text-neutral-300 transition-opacity',
-            open ? 'opacity-100' : 'opacity-0 [@media(hover:hover)]:group-hover:opacity-100',
-          )}
-          id={descriptionId}>
-          {'description' in project ? project.description : project.overlayText}{' '}
-          {project.technology && (
-            <span className="sr-only text-orange-300 sm:not-sr-only sm:mt-2 sm:block">{project.technology}</span>
-          )}
-        </span>
-      </button>
-      <div className="mt-1 flex items-start gap-2 px-1 text-xs font-semibold text-neutral-300">
-        <p className="flex-1">{project.title}</p>
-        {project.GitHub && (
-          <a
-            aria-label={project.title + ' GitHub'}
-            className="hover:text-orange-300"
-            href={project.GitHub}
-            rel="noopener noreferrer"
-            target="_blank">
-            <GithubIcon className="h-4 w-4" />
-          </a>
-        )}
-        {project.demo && (
-          <a
-            aria-label={project.title + ' demo'}
-            className="hover:text-orange-300"
-            href={project.demo}
-            rel="noopener noreferrer"
-            target="_blank">
-            <ArrowTopRightOnSquareIcon className="h-4 w-4" />
-          </a>
-        )}
-      </div>
-    </div>
-  );
-});
-
-ProjectGallery.displayName = 'ProjectGallery';
-ProjectThumbnail.displayName = 'ProjectThumbnail';
-
 const Workflow = memo(function Workflow({category}: {category: string}) {
   if (category === 'Developer productivity') {
     return (
@@ -194,22 +116,17 @@ const Workflow = memo(function Workflow({category}: {category: string}) {
       </figure>
     );
   }
-  const reporting = category === 'AI engineering';
-  if (!reporting && category !== 'Systems modernization') return null;
-  const steps = reporting
-    ? [
-        ['Tools', 'Query the data and calculate totals'],
-        ['Model', 'Explain the results'],
-      ]
-    : [
-        ['Capture', 'Record the existing behavior'],
-        ['Migrate', 'Update a module to Vue 3'],
-        ['Compare', 'Check screens and role access'],
-      ];
+  if (category === 'AI engineering') return <ReportFlow />;
+  if (category !== 'Systems modernization') return null;
+  const steps = [
+    ['Capture', 'Record the existing behavior'],
+    ['Migrate', 'Update a module to Vue 3'],
+    ['Compare', 'Check screens and role access'],
+  ];
   return (
     <figure className="rounded-lg border border-neutral-600 bg-neutral-900 p-4">
       <figcaption className="mb-4 text-sm font-semibold text-neutral-300">
-        {reporting ? 'Report generation' : 'Migration workflow'} · Simplified view
+        Migration workflow · Simplified view
       </figcaption>
       <ol className="flex flex-col gap-2 lg:flex-row">
         {steps.map(([title, action], index) => (
@@ -227,9 +144,7 @@ const Workflow = memo(function Workflow({category}: {category: string}) {
         ))}
       </ol>
       <p className="mt-3 border-l-2 border-teal-300 pl-3 text-sm leading-relaxed text-teal-100">
-        {reporting
-          ? 'Independent check · Compare key totals with separate SQL queries.'
-          : 'Feedback loop · Add each issue, fix, and check to the skill for the next migration.'}
+        Feedback loop · Add each issue, fix, and check to the skill for the next migration.
       </p>
     </figure>
   );
