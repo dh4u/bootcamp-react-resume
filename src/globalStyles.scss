@@ -77,3 +77,10 @@ a.link:focus-visible {
 html:has(#portfolio dialog[open]) {
   overflow: hidden;
 }
+
+/* Keep tab targets clear of the fixed navigation. */
+@media (min-width: 640px) {
+  main :is(a, button, summary, input, textarea) {
+    scroll-margin-top: 4rem;
+  }
+}

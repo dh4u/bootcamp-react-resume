@@ -20,8 +20,13 @@ const Home: FC = memo(() => {
   const {title, description} = homePageMeta;
   return (
     <Page description={description} title={title}>
+      <a
+        className="fixed left-3 top-3 z-[70] -translate-y-24 rounded bg-white px-4 py-3 font-semibold text-neutral-900 shadow-lg focus:translate-y-0"
+        href="#main">
+        Skip to main content
+      </a>
       <Header />
-      <main>
+      <main className="focus:outline-none" id="main" tabIndex={-1}>
         <Hero />
         <About />
         <TypedPortfolio />

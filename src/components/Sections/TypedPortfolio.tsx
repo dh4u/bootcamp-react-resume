@@ -106,7 +106,7 @@ const Workflow = memo(function Workflow({category}: {category: string}) {
   if (category === 'Developer productivity') {
     return (
       <figure className="rounded-lg border border-neutral-600 bg-neutral-950 p-4">
-        <figcaption className="mb-3 text-sm text-neutral-300">Fictional example · Tuesday’s work</figcaption>
+        <figcaption className="mb-3 text-sm text-neutral-300">Fictional example · Wednesday’s work</figcaption>
         <div className="space-y-2 font-mono text-sm leading-relaxed">
           <p className="text-orange-300">$ /standup Wednesday</p>
           <p>Shipped · Fixed the date filter in the demo calendar.</p>
