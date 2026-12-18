@@ -63,10 +63,12 @@ export const heroData: Hero = {
   description: (
     <>
       <p className="text-xl font-semibold text-white sm:text-2xl">Senior Software Engineer</p>
-      <p className="text-[clamp(11px,3.3vw,14px)] font-medium text-orange-200 [text-wrap:balance] [@media(min-width:800px)]:text-lg">
-        AI-Native Development · Developer Productivity
+      <p className="text-sm font-medium text-orange-200 [text-wrap:balance] [@media(min-width:800px)]:text-lg">
+        AI-Native Development<span className="[@media(max-width:359px)]:hidden"> · </span>
+        <span className="[@media(max-width:359px)]:block">Developer Productivity</span>
         <span className="hidden [@media(min-width:800px)]:inline"> · </span>
-        <span className="block [@media(min-width:800px)]:inline">Systems Modernization · Automation</span>
+        <span className="block [@media(min-width:800px)]:inline">Systems Modernization<span className="[@media(max-width:359px)]:hidden"> · </span>
+          <span className="[@media(max-width:359px)]:block">Automation</span></span>
       </p>
       <p className="max-w-2xl text-base text-white sm:text-lg">
         I’ve spent over 20 years building software that automates everyday work.{' '}
@@ -576,4 +578,4 @@ export const contact: ContactSection = {
 /**
  * Social items
  */
-export const socialLinks: Social[] = [{label: 'Github', Icon: GithubIcon, href: 'https://github.com/dh4u'}];
+export const socialLinks: Social[] = [{label: 'GitHub', Icon: GithubIcon, href: 'https://github.com/dh4u'}];

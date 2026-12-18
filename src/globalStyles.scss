@@ -73,3 +73,10 @@ a.link:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+/* Keep tab targets clear of the fixed navigation. */
+@media (min-width: 640px) {
+  main :is(a, button, summary, input, textarea) {
+    scroll-margin-top: 4rem;
+  }
+}
