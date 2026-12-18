@@ -19,12 +19,14 @@ const Home: FC = memo(() => {
   return (
     <Page description={description} title={title}>
       <Header />
-      <Hero />
-      <About />
-      <Resume />
-      {/* <Portfolio /> */}
-      {/* <Testimonials /> */}
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Resume />
+        {/* <Portfolio /> */}
+        {/* <Testimonials /> */}
+        <Contact />
+      </main>
       <Footer />
     </Page>
   );

@@ -292,7 +292,7 @@ export const education: TimelineItem[] = [
     title: 'Hands-on IT Project Management',
   },
   {
-    date: '1992\u20131995',
+    date: '1992 – 1995',
     location: 'Coursework toward a degree',
     url: '',
     title: 'Carnegie Mellon University',
@@ -302,7 +302,7 @@ export const education: TimelineItem[] = [
 const ProjectLink = memo(function ProjectLink({href, name}: {href: string; name: string}) {
   return (
     <a
-      className="text-neutral-700 underline-offset-4 hover:underline hover:decoration-orange-500"
+      className="text-neutral-700 underline-offset-4 hover:underline hover:decoration-orange-500 focus-visible:underline"
       href={href}
       rel="noopener noreferrer"
       target="_blank">
@@ -314,7 +314,7 @@ const ProjectLink = memo(function ProjectLink({href, name}: {href: string; name:
 
 export const experience: TimelineItem[] = [
   {
-    date: 'July 2021 - Present',
+    date: 'July 2021 – Present',
     location: 'A Multi-State Cannabis Operator',
     url: '',
     title: 'Senior Software Engineer',
@@ -324,8 +324,8 @@ export const experience: TimelineItem[] = [
           When people ask me what I do for a living, I like to tell them I sell weed. The reactions never get old.
         </p>
         <p>
-          In reality, I build the web and mobile applications that support cultivation, inventory, fulfillment, and
-          delivery across a multi-state cannabis operation, using TypeScript, Vue, React Native, C#/.NET, and PostgreSQL.
+          I build web and mobile applications for cultivation, inventory, fulfillment, and delivery using TypeScript,
+          Vue, React Native, C#/.NET, and PostgreSQL.
         </p>
         <p>
           Claude Code has fundamentally changed how I develop software. I use it from the first conversations about
@@ -333,45 +333,48 @@ export const experience: TimelineItem[] = [
         </p>
         <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
           <li>
-            <strong>AI-native development.</strong> I worked with our cultivation team and Claude Code to turn a planning spreadsheet into a specification. Claude Code generated the entire front end under my direction. I review the changes for accuracy and consistency before Claude opens a pull request.
+            <strong>Cultivation planning.</strong> I led front-end development of an in-house planner that eliminated the need for per-facility licensing fees. The cultivation team uses it to plan growing cycles, track growth phases, manage canopy space, and compare harvest yields across cultivars. One facility uses it today, and the cultivation manager wants to expand to a second.
           </li>
           <li>
-            <strong>Cultivation planning and tracking.</strong> The tools help teams plan growing cycles, track growth phases, manage canopy space, and compare harvest yields across cultivars. One facility uses them today, and the cultivation manager wants to expand to a second.
+            <strong>AI-native development.</strong> I worked with the cultivation team to turn their planning spreadsheet into a specification. Claude Code generated the entire front end under my direction, and I reviewed the changes for accuracy and consistency before opening the pull request.
           </li>
           <li>
-            <strong>Developer productivity.</strong> I’ve built reusable Claude Code skills for daily standups, Vue migrations, and opening pull requests. I’ve shared the standup and migration skills with teammates.
+            <strong>Systems modernization.</strong> I led the Vue 3 migration of eight application modules and a shared library. Seven of the eight modules now use a reusable data grid I developed. A teammate used the migration skill I wrote to modernize another module.
           </li>
           <li>
-            <strong>Systems modernization.</strong> I led the Vue 3 migration of eight application modules and their shared foundation library. A teammate used my migration skill to modernize a module he works on.
+            <strong>Developer productivity.</strong> I built reusable Claude Code skills for daily standups, Vue migrations, and pull requests. My standup workflow cross-references GitHub activity with Jira tickets to summarize what shipped and update the corresponding tickets. I’ve shared the standup and migration skills with teammates.
           </li>
           <li>
-            <strong>Automated testing and code review.</strong> I use Claude Code to write unit and integration tests, review code, and walk through the same tasks in old and new versions in a browser to catch regressions. I also established a standard for validating analytics against independent SQL queries.
+            <strong>AI reporting.</strong> I redesigned a reporting system so tested tools calculate the figures and determine chart formats, while the language model explains the results. I established a standard for verifying key totals against independent SQL queries.
           </li>
           <li>
-            <strong>Production monitoring.</strong> After each deployment, I ask Claude to run smoke tests, check Sentry for regressions at progressively longer intervals over 36 hours, and summarize the results.
+            <strong>AI integration.</strong> I built a read-only Model Context Protocol (MCP) server that connects Claude to an existing GraphQL API. I limited the available queries to the operational questions we needed to answer.
           </li>
           <li>
-            <strong>AI integrations.</strong> I designed a read-only MCP server that gives AI tools access to selected
-            data while limiting what they can request.
+            <strong>Automated testing and code review.</strong> I use Claude Code to write unit and integration tests, review code, and compare application behavior before and after changes in the browser.
+          </li>
+          <li>
+            <strong>Production monitoring.</strong> I built a post-deployment workflow that uses Claude Code to run smoke tests, monitor Sentry for regressions over 36 hours, and summarize the results.
           </li>
         </ul>
       </div>
     ),
   },
   {
-    date: '2019 - 2021',
+    date: '2019 – 2021',
     location: 'Multiple clients',
     url: '',
     title: 'Freelance Web & Database Developer',
     content: (
       <div className="space-y-5">
         <div className="space-y-2">
-          <h3 className="font-semibold">
-            <a className="link" href="https://ethicode.org/" rel="noopener noreferrer" target="_blank">
+          <h4 className="flex items-center gap-x-2">
+            <a className="link min-w-0 text-sm font-medium italic" href="https://ethicode.org/" rel="noopener noreferrer" target="_blank">
               Ethicode
             </a>
-            <span className="ml-2 inline-block text-sm font-normal">2020 - 2021</span>
-          </h3>
+            <span aria-hidden="true">•</span>
+            <span className="shrink-0 text-sm font-normal">2020 – 2021</span>
+          </h4>
           <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
             <li>
               <strong>
@@ -389,12 +392,13 @@ export const experience: TimelineItem[] = [
           </ul>
         </div>
         <div className="space-y-2">
-          <h3 className="font-semibold">
-            <a className="link" href="https://goodbeast.com/" rel="noopener noreferrer" target="_blank">
+          <h4 className="flex items-center gap-x-2">
+            <a className="link min-w-0 text-sm font-medium italic" href="https://goodbeast.com/" rel="noopener noreferrer" target="_blank">
               Autonomy Coop (now Goodbeast)
             </a>
-            <span className="ml-2 inline-block text-sm font-normal">2020 - 2021</span>
-          </h3>
+            <span aria-hidden="true">•</span>
+            <span className="shrink-0 text-sm font-normal">2020 – 2021</span>
+          </h4>
           <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
             <li>
               <strong>
@@ -417,12 +421,13 @@ export const experience: TimelineItem[] = [
           </ul>
         </div>
         <div className="space-y-2">
-          <h3 className="font-semibold">
-            <a className="link" href="https://www.agencyq.com/" rel="noopener noreferrer" target="_blank">
+          <h4 className="flex items-center gap-x-2">
+            <a className="link min-w-0 text-sm font-medium italic" href="https://www.agencyq.com/" rel="noopener noreferrer" target="_blank">
               Agency Q
             </a>
-            <span className="ml-2 inline-block text-sm font-normal">2019 - 2020</span>
-          </h3>
+            <span aria-hidden="true">•</span>
+            <span className="shrink-0 text-sm font-normal">2019 – 2020</span>
+          </h4>
           <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
             <li>
               <strong>
@@ -436,12 +441,13 @@ export const experience: TimelineItem[] = [
           </ul>
         </div>
         <div className="space-y-2">
-          <h3 className="font-semibold">
-            <a className="link" href="https://www.nobletechinc.com/" rel="noopener noreferrer" target="_blank">
+          <h4 className="flex items-center gap-x-2">
+            <a className="link min-w-0 text-sm font-medium italic" href="https://www.nobletechinc.com/" rel="noopener noreferrer" target="_blank">
               Nobel Technologies, Inc
             </a>
-            <span className="ml-2 inline-block text-sm font-normal">2019 - 2020</span>
-          </h3>
+            <span aria-hidden="true">•</span>
+            <span className="shrink-0 text-sm font-normal">2019 – 2020</span>
+          </h4>
           <ul className="list-disc space-y-3 pl-5 marker:text-orange-500">
             <li>
               <strong>
@@ -459,7 +465,7 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: '2016 - 2018',
+    date: '2016 – 2018',
     location: 'Association of American Medical Colleges',
     url: '',
     title: 'Senior Software Engineer',
@@ -476,7 +482,7 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: '2015 - 2016',
+    date: '2015 – 2016',
     location: 'STSI (now Pluribus Digital)',
     url: 'https://pluribusdigital.com/',
     title: 'Senior Software Developer',
@@ -490,7 +496,7 @@ export const experience: TimelineItem[] = [
     ),
   },
   {
-    date: '2003 - 2014',
+    date: '2003 – 2014',
     location: 'Council for Logistics Research',
     url: '',
     title: 'Senior Web Developer',
