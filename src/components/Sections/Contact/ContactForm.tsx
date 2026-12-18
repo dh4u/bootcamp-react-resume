@@ -5,6 +5,7 @@ import {contact} from '../../../data/data';
 import {ContactType} from '../../../data/dataDef';
 
 const endpoint = process.env.NEXT_PUBLIC_CONTACT_URL;
+const messageLimit = 2000;
 
 const validate = (form: HTMLFormElement) => {
   const fields = new FormData(form);
@@ -24,6 +25,7 @@ const ContactForm: FC = memo(() => {
   const [status, setStatus] = useState<'idle' | 'draft' | 'sending' | 'sent' | 'error'>('idle');
   const [errors, setErrors] = useState<ReturnType<typeof validate>>({});
   const [firstName, setFirstName] = useState('');
+  const [messageLength, setMessageLength] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const nameInput = useRef<HTMLInputElement>(null);
   const restart = useRef(false);
@@ -102,6 +104,7 @@ const ContactForm: FC = memo(() => {
           onClick={() => {
             restart.current = true;
             setFirstName('');
+            setMessageLength(0);
             setStatus('idle');
           }}
           type="button">
@@ -112,7 +115,7 @@ const ContactForm: FC = memo(() => {
   }
 
   const inputClasses =
-    'bg-neutral-700 border-0 focus:border-0 focus:outline-none focus:ring-1 focus:ring-orange-600 rounded-md placeholder:text-neutral-400 placeholder:text-sm text-neutral-200 text-sm';
+    'rounded-md border border-neutral-400 bg-neutral-700 text-base text-white focus:border-orange-300 focus:outline-none focus:ring-2 focus:ring-orange-300';
 
   return (
     <form
@@ -125,15 +128,17 @@ const ContactForm: FC = memo(() => {
       }}
       onSubmit={handleSubmit}>
       <div className="flex flex-col gap-1">
+        <label className="text-sm font-medium text-white" htmlFor="contact-name">
+          What’s your name?
+        </label>
         <input
           aria-describedby={errors.name ? 'contact-name-error' : undefined}
           aria-invalid={!!errors.name}
-          aria-label="Name"
           className={inputClasses}
           disabled={sending}
+          id="contact-name"
           maxLength={100}
           name="name"
-          placeholder="What’s your name?"
           ref={nameInput}
           required
           type="text"
@@ -145,16 +150,18 @@ const ContactForm: FC = memo(() => {
         )}
       </div>
       <div className="flex flex-col gap-1">
+        <label className="text-sm font-medium text-white" htmlFor="contact-email">
+          What’s your email address?
+        </label>
         <input
           aria-describedby={errors.email ? 'contact-email-error' : undefined}
           aria-invalid={!!errors.email}
-          aria-label="Email"
           autoComplete="email"
           className={inputClasses}
           disabled={sending}
+          id="contact-email"
           maxLength={254}
           name="email"
-          placeholder="What’s your email address?"
           required
           type="email"
         />
@@ -165,18 +172,25 @@ const ContactForm: FC = memo(() => {
         )}
       </div>
       <div className="flex flex-col gap-1">
+        <label className="text-sm font-medium text-white" htmlFor="contact-message">
+          What are you working on?
+        </label>
         <textarea
-          aria-describedby={errors.message ? 'contact-message-error' : undefined}
+          aria-describedby={errors.message ? 'contact-message-error contact-count' : 'contact-count'}
           aria-invalid={!!errors.message}
-          aria-label="Message"
           className={inputClasses}
           disabled={sending}
-          maxLength={250}
+          id="contact-message"
+          maxLength={messageLimit}
           name="message"
-          placeholder="What are you working on?"
+          onChange={event => setMessageLength(event.currentTarget.value.length)}
           required
-          rows={6}
+          rows={8}
         />
+        <p className="text-right text-sm tabular-nums text-neutral-300" id="contact-count">
+          {messageLength.toLocaleString('en-US')} / {messageLimit.toLocaleString('en-US')}
+          <span className="sr-only"> characters</span>
+        </p>
         {errors.message && (
           <p className="text-sm text-orange-300" id="contact-message-error">
             {errors.message}
