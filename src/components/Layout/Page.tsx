@@ -3,9 +3,10 @@ import Head from 'next/head';
 import {memo, PropsWithChildren} from 'react';
 
 import {HomepageMeta} from '../../data/dataDef';
+import siteConfig from '../../site.json';
 
 const Page: NextPage<PropsWithChildren<HomepageMeta>> = memo(({children, title, description}) => {
-  const site = 'https://portfolio.scottharvey.dev/';
+  const {site} = siteConfig;
   const image = site + 'social-card.jpg';
   const alt = 'Scott Harvey, Senior Software Engineer in Washington, DC, against a Metro station backdrop.';
 
@@ -18,9 +19,9 @@ const Page: NextPage<PropsWithChildren<HomepageMeta>> = memo(({children, title, 
         {/* several domains list the same content, make sure google knows we mean this one. */}
         <link href={site} key="canonical" rel="canonical" />
 
-        <link href="/favicon.ico" rel="icon" sizes="any" />
-        <link href="/icon.svg" rel="icon" type="image/svg+xml" />
-        <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+        <link href="/favicon.ico" rel="icon" sizes="32x32" />
+        <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+        <meta content="#171717" name="theme-color" />
         <link href="/site.webmanifest" rel="manifest" />
 
         {/* Open Graph : https://ogp.me/ */}
