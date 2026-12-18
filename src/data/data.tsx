@@ -3,7 +3,7 @@ import {memo, ReactNode} from 'react';
 
 import GithubIcon from '../components/Icon/GithubIcon';
 import PlannerConcept from '../components/Sections/PlannerConcept';
-import heroImage from '../images/dc-metro.jpg';
+import heroImage from '../images/dc-metro.webp';
 import portfolioCLRImage from '../images/portfolio/clr-intranet.png';
 import porfolioImage1 from '../images/portfolio/portfolio-1.jpg';
 import portfolioSiteImage from '../images/portfolio/scottharvey-dev.jpg';
@@ -27,8 +27,8 @@ import clrOrgChart from '../images/portfolio/thumbnails/clr-org.chart.thumbnail.
 import clrScheduledTasks from '../images/portfolio/thumbnails/clr-scheduled.task.manager.thumbnail.png';
 import clrStaffMeeting from '../images/portfolio/thumbnails/clr-staff.meeting.admin.home.thumbnail.png';
 import clrTimesheets from '../images/portfolio/thumbnails/clr-timesheet.form.thumbnail.png';
-import profilepic0 from '../images/profilepic.nepal.1.jpg';
-import profilepic1 from '../images/profilepic.png';
+import profilepic0 from '../images/profilepic.nepal.1.webp';
+import profilepic1 from '../images/profilepic.webp';
 import testimonialImage from '../images/testimonial.webp';
 import {
   About,

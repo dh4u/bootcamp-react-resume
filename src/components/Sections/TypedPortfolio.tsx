@@ -6,7 +6,7 @@ import {FC, memo, ReactNode, useId, useRef, useState} from 'react';
 import {caseStudies, SectionId, typedPortfolioItems} from '../../data/data';
 import {PaidProject, Project} from '../../data/dataDef';
 import useDetectOutsideClick from '../../hooks/useDetectOutsideClick';
-import everest from '../../images/everest.jpg';
+import everest from '../../images/everest.webp';
 import GithubIcon from '../Icon/GithubIcon';
 import Section from '../Layout/Section';
 
