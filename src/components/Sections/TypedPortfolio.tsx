@@ -1,4 +1,4 @@
-import {ChevronDownIcon} from '@heroicons/react/24/outline';
+import {ChevronDownIcon, ChevronUpIcon} from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import Image from 'next/image';
 import {FC, memo, ReactNode} from 'react';
@@ -24,7 +24,7 @@ const TypedPortfolio: FC = memo(() => {
         <div className="mx-auto max-w-screen-lg space-y-4">
           {caseStudies.map(study => (
             <details className="group/study rounded-lg bg-neutral-800 text-neutral-200" key={study.title}>
-              <summary className="cursor-pointer list-none rounded-lg focus-visible:ring-2 focus-visible:ring-orange-400 [&::-webkit-details-marker]:hidden">
+              <summary className="scroll-mt-16 cursor-pointer list-none rounded-lg focus-visible:ring-2 focus-visible:ring-orange-400 [&::-webkit-details-marker]:hidden">
                 <h3 aria-label={study.title} className="flex items-center gap-3 p-5 sm:p-6">
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs font-semibold uppercase tracking-widest text-orange-300">
@@ -90,6 +90,21 @@ const TypedPortfolio: FC = memo(() => {
                   </div>
                 ))}
                 <p className="border-t border-neutral-600 pt-3 text-sm text-neutral-300">{study.technology}</p>
+                <button
+                  aria-label={`Collapse case study: ${study.title}`}
+                  className="ml-auto flex min-h-11 items-center gap-2 rounded px-2 text-sm font-semibold text-orange-300 hover:text-orange-200 hover:underline"
+                  onClick={event => {
+                    const card = event.currentTarget.closest('details');
+                    const summary = card?.querySelector('summary');
+                    if (!card || !summary) return;
+                    card.open = false;
+                    summary.focus({preventScroll: true});
+                    summary.scrollIntoView({block: 'start', behavior: 'instant'});
+                  }}
+                  type="button">
+                  <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
+                  Collapse case study
+                </button>
               </div>
             </details>
           ))}
