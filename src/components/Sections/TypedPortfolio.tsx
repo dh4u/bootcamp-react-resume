@@ -26,18 +26,24 @@ const TypedPortfolio: FC = memo(() => {
         <div className="mx-auto max-w-screen-lg space-y-4">
           {caseStudies.map(study => (
             <details className="group/study rounded-lg bg-neutral-800 text-neutral-200" key={study.title}>
-              <summary className="flex cursor-pointer items-center gap-4 rounded-lg p-5 focus-visible:ring-2 focus-visible:ring-orange-400 sm:p-6 [&::-webkit-details-marker]:hidden">
-                <span className="flex-1">
-                  <span className="block text-xs font-semibold uppercase tracking-widest text-orange-300">
-                    {study.category}
+              <summary className="cursor-pointer list-none rounded-lg focus-visible:ring-2 focus-visible:ring-orange-400 [&::-webkit-details-marker]:hidden">
+                <h3 aria-label={study.title} className="flex items-center gap-3 p-5 sm:p-6">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs font-semibold uppercase tracking-widest text-orange-300">
+                      {study.category}
+                    </span>
+                    <span className="mt-2 block text-2xl font-bold leading-tight text-white [text-wrap:balance] sm:text-[26px]">
+                      {study.title}
+                    </span>
+                    <span className="mt-2 block text-base leading-relaxed text-neutral-300 [text-wrap:pretty]">
+                      {study.summary}
+                    </span>
                   </span>
-                  <span className="mt-2 block text-[26px] font-bold leading-tight text-white [text-wrap:balance]">{study.title}</span>
-                  <span className="mt-2 block text-base leading-relaxed text-neutral-300">{study.summary}</span>
-                </span>
-                <ChevronDownIcon
-                  aria-hidden="true"
-                  className="h-5 w-5 shrink-0 text-orange-300 group-open/study:rotate-180"
-                />
+                  <ChevronDownIcon
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 text-orange-300 group-open/study:rotate-180"
+                  />
+                </h3>
               </summary>
               <div
                 className={classNames(
@@ -45,31 +51,42 @@ const TypedPortfolio: FC = memo(() => {
                   !study.highlights && 'border-t border-neutral-600 pt-6',
                 )}>
                 {study.highlights && (
-                  <ul className="grid gap-6 text-center sm:pb-1 md:grid-cols-3">
+                  <ul className="grid gap-4 text-center sm:pb-1 md:grid-cols-3 lg:gap-6">
                     {study.highlights.map(({title, caption}) => (
-                      <li className="border-l-4 border-orange-500 bg-white p-5 text-neutral-900" key={title}>
-                        <h3 className="text-[22px] font-bold leading-tight text-orange-700 [text-wrap:balance]">{title}</h3>
+                      <li
+                        className="border-l-4 border-orange-500 bg-white px-3 py-5 text-neutral-900 lg:px-5"
+                        key={title}>
+                        <p className="text-xl font-bold leading-tight text-orange-700 [text-wrap:balance] lg:text-[22px]">
+                          {title}
+                        </p>
                         {caption && <p className="mt-2 text-sm leading-relaxed [text-wrap:balance]">{caption}</p>}
                       </li>
                     ))}
                   </ul>
                 )}
-                {(study.sections ?? (
-                  [
+                {(
+                  study.sections ??
+                  ([
                     ['The challenge', study.challenge],
                     ...(study.detail ? [[study.detail.label, study.detail.text]] : []),
-                    ['My approach', study.approach],
+                    ['My approach', study.approach, <Workflow category={study.category} key="workflow" />],
                     ...(study.gallery
-                      ? [['Application Screenshots', null, <ProjectGallery key="gallery" projects={typedPortfolioItems[study.gallery]} />]]
+                      ? [
+                          [
+                            'Application screenshots',
+                            null,
+                            <ProjectGallery key="gallery" projects={typedPortfolioItems[study.gallery]} />,
+                          ],
+                        ]
                       : []),
                     ['The result', study.result],
                     ['What I learned', study.lesson],
-                  ] as [string, ReactNode, ReactNode?][]
-                )).map(([label, text, illustration]) => (
+                  ] as [string, ReactNode, ReactNode?][])
+                ).map(([label, text, illustration]) => (
                   <div className="grid gap-2 md:grid-cols-[12rem_1fr]" key={label}>
-                    <h3 className="text-lg font-semibold text-white">{label}</h3>
+                    <h4 className="text-lg font-semibold text-white">{label}</h4>
                     <div className="min-w-0 space-y-4">
-                      {text && <p className="max-w-prose leading-relaxed">{text}</p>}
+                      {text && <p className="max-w-prose leading-relaxed [text-wrap:pretty]">{text}</p>}
                       {illustration}
                     </div>
                   </div>
@@ -90,7 +107,7 @@ export default TypedPortfolio;
 type GalleryProject = PaidProject | Project;
 
 const ProjectGallery: FC<{projects: GalleryProject[]}> = memo(({projects}) => (
-  <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+  <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
     {projects.map(project => (
       <ProjectThumbnail key={project.title} project={project} />
     ))}
@@ -134,7 +151,7 @@ const ProjectThumbnail: FC<{project: GalleryProject}> = memo(({project}) => {
         </span>
       </button>
       <div className="mt-1 flex items-start gap-2 px-1 text-xs font-semibold text-neutral-300">
-        <h3 className="flex-1">{project.title}</h3>
+        <p className="flex-1">{project.title}</p>
         {project.GitHub && (
           <a
             aria-label={project.title + ' GitHub'}
@@ -162,3 +179,58 @@ const ProjectThumbnail: FC<{project: GalleryProject}> = memo(({project}) => {
 
 ProjectGallery.displayName = 'ProjectGallery';
 ProjectThumbnail.displayName = 'ProjectThumbnail';
+
+const Workflow = memo(function Workflow({category}: {category: string}) {
+  if (category === 'Developer productivity') {
+    return (
+      <figure className="rounded-lg border border-neutral-600 bg-neutral-950 p-4">
+        <figcaption className="mb-3 text-sm text-neutral-300">Fictional example · Tuesday’s work</figcaption>
+        <div className="space-y-2 font-mono text-sm leading-relaxed">
+          <p className="text-orange-300">$ /standup Wednesday</p>
+          <p>Shipped · Fixed the date filter in the demo calendar.</p>
+          <p>Reviewed by · Bender</p>
+          <p className="text-teal-200">DEMO-12 → Done · PR #42</p>
+        </div>
+      </figure>
+    );
+  }
+  const reporting = category === 'AI engineering';
+  if (!reporting && category !== 'Systems modernization') return null;
+  const steps = reporting
+    ? [
+        ['Tools', 'Query the data and calculate totals'],
+        ['Model', 'Explain the results'],
+      ]
+    : [
+        ['Capture', 'Record the existing behavior'],
+        ['Migrate', 'Update a module to Vue 3'],
+        ['Compare', 'Check screens and role access'],
+      ];
+  return (
+    <figure className="rounded-lg border border-neutral-600 bg-neutral-900 p-4">
+      <figcaption className="mb-4 text-sm font-semibold text-neutral-300">
+        {reporting ? 'Report generation' : 'Migration workflow'} · Simplified view
+      </figcaption>
+      <ol className="flex flex-col gap-2 lg:flex-row">
+        {steps.map(([title, action], index) => (
+          <li className="flex flex-1 flex-col items-center gap-2 lg:flex-row" key={title}>
+            {index > 0 && (
+              <span aria-hidden="true" className="rotate-90 text-xl text-orange-300 lg:rotate-0">
+                →
+              </span>
+            )}
+            <div className="w-full flex-1 self-stretch rounded bg-neutral-800 p-3 text-sm">
+              <strong className="mb-1 block text-base text-orange-300">{title}</strong>
+              {action}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 border-l-2 border-teal-300 pl-3 text-sm leading-relaxed text-teal-100">
+        {reporting
+          ? 'Independent check · Compare key totals with separate SQL queries.'
+          : 'Feedback loop · Add each issue, fix, and check to the skill for the next migration.'}
+      </p>
+    </figure>
+  );
+});

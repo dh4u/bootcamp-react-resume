@@ -10,6 +10,7 @@ const Footer: FC = memo(() => (
   <div className="relative bg-neutral-900 px-4 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
     <div className="absolute inset-x-0 -top-4 flex justify-center sm:-top-6">
       <a
+        aria-label="Back to top"
         className="rounded-full bg-neutral-100 p-1 ring-white ring-offset-2 ring-offset-gray-700/80 focus:outline-none focus:ring-2 sm:p-2"
         href={`/#${SectionId.Hero}`}>
         <ChevronUpIcon className="h-6 w-6 bg-transparent sm:h-8 sm:w-8" />
@@ -26,7 +27,7 @@ const Footer: FC = memo(() => (
           <span>
             Metro by{' '}
             <a
-              className="underline underline-offset-4 hover:text-white"
+              className="link hover:text-white"
               href="https://pixabay.com/photos/train-metro-transit-lines-dc-7694919/">
               Sam Jotham Sutharson
             </a>
@@ -34,7 +35,7 @@ const Footer: FC = memo(() => (
           <span>
             Everest by{' '}
             <a
-              className="underline underline-offset-4 hover:text-white"
+              className="link hover:text-white"
               href="https://pixabay.com/photos/mountain-panorama-snow-landscape-3297562/">
               Peter Anta
             </a>
