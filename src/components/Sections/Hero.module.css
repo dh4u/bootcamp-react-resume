@@ -24,3 +24,56 @@
   inset: 0;
   background: radial-gradient(ellipse 70% 76% at center, #070a10ed, #090b13ba 45%, #05081340 95%);
 }
+
+.actions {
+  display: contents;
+}
+
+@media (max-height: 620px) {
+  .hero .arrow {
+    display: none;
+  }
+
+  .hero .intro {
+    padding-block: 0;
+  }
+
+  .hero {
+    padding: 4rem 0 1.5rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .hero {
+    padding: 4rem 0 1rem;
+  }
+
+  .hero .intro {
+    gap: 0.5rem;
+    padding-block: 0;
+  }
+
+  .intro h1 {
+    font-size: clamp(2rem, 5.5vw, 3rem);
+    line-height: 1.1;
+  }
+
+  .intro p:first-of-type {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .intro p:last-of-type {
+    font-size: 1rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+}
