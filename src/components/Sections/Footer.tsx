@@ -7,7 +7,7 @@ import Socials from '../Socials';
 const currentYear = new Date().getFullYear();
 
 const Footer: FC = memo(() => (
-  <div className="relative bg-neutral-900 px-4 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
+  <footer className="relative bg-neutral-900 px-4 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
     <div className="absolute inset-x-0 -top-4 flex justify-center sm:-top-6">
       <a
         aria-label="Back to top"
@@ -19,6 +19,11 @@ const Footer: FC = memo(() => (
     <div className="flex flex-col items-center gap-y-6">
       <div className="flex gap-x-4 text-neutral-500">
         <Socials />
+      </div>
+
+      <div className="space-y-1 text-center text-sm leading-relaxed text-neutral-300 [text-wrap:balance]">
+        <p>I built this site with Next.js, React, TypeScript, and Tailwind CSS.</p>
+        <p>AWS Amplify hosts the site. The contact form uses API Gateway, Lambda, and Amazon SES.</p>
       </div>
 
       <div className="space-y-2 text-center text-sm text-neutral-400">
@@ -43,7 +48,7 @@ const Footer: FC = memo(() => (
         </p>
       </div>
     </div>
-  </div>
+  </footer>
 ));
 
 Footer.displayName = 'Footer';
